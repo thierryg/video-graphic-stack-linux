@@ -67,10 +67,8 @@ sudo modprobe v4l2loopback video_nr=10,11 card_label="Virtual Camera,Preview" ex
 The old numbers `0x4C80` to `0x4C82` still work. A mutex serializes the operations, and an IDR (an
 integer to pointer table) finds the device.
 
-> **Limit.** The module parameter `max_buffers` is limited to 32, the size of the internal array. In
-> 0.15.3 the `ADD` ioctl does *not* apply this limit: `v4l2loopback-ctl add -b 64` was accepted in our
-> test. Never ask for more than 32. Keep `/dev/v4l2loopback` for root, because its user controls kernel
-> memory.
+> **Warning.** In version 0.15.3, never ask for more than 32 buffers with this ioctl: the driver does not check the
+> value and damages kernel memory. Use 0.15.4 or later, or the patch in ["A bug in 0.15.3"](#max-buffers-bug).
 
 ### v4l2loopback-ctl
 
@@ -322,6 +320,50 @@ In `/sys/devices/virtual/video4linux/videoN/`:
 ```sh
 until [ "$(cat /sys/devices/virtual/video4linux/video10/state)" = capture ]; do sleep 0.1; done
 ```
+
+## A bug in 0.15.3: max_buffers without a limit {#max-buffers-bug}
+
+| | |
+|---|---|
+| Affected | 0.15.3 (tested). The code of 0.13.2 and 0.14.0 has the same defect (read, not tested) |
+| Not affected | 0.12.7 (Ubuntu 22.04), which has no `ADD` ioctl. In all versions, the module limits its *parameter* `max_buffers` to 32 |
+| Fixed in | 0.15.4 (2026-06-24), commit `2d85b8bb7d`. This was the newest release in December 2026. We loaded it, and also the `main` branch: a request for 33 or 64 gives 32 |
+| Who can trigger it | Any user who can open `/dev/v4l2loopback`. The udev rule of the project gives it to the group `video` |
+
+**Cause.** The device structure contains an array of fixed size, `buffers[MAX_BUFFERS]`, with 32 elements. The
+`ADD` ioctl copies `max_buffers` from user space to `buffer_count` without an upper limit. The next loop initializes
+`buffer_count` elements, so it writes after the end of the array. `init_buffers()` does the same later.
+
+**Effect.** These are the sizes in our kernel (6.12, x86-64) and the behavior of the two modules:
+
+<!-- include-code: text results/lb-max-buffers.txt -->
+
+With 64 entries, the writes go 3584 bytes after the end of the array: over the other fields of the structure (locks, timers) and then
+over the unused end of its 8 KiB allocation. From 69 entries, they can reach the memory of another
+object. Our test with 64 did not crash the kernel, but this is luck: a silent corruption can cause a failure much later. A local
+user can possibly use it to get more privileges.
+
+**Correction.** Install 0.15.4 or later. If you must keep 0.15.3, apply the upstream correction:
+
+<!-- include-code: diff lab/patches/v4l2loopback-0.15.3-max-buffers.patch -->
+
+```sh
+sudo patch -p1 -d /usr/src/v4l2loopback-0.15.3 < lab/patches/v4l2loopback-0.15.3-max-buffers.patch
+sudo dkms remove v4l2loopback/0.15.3 --all && sudo dkms install v4l2loopback/0.15.3
+sudo modprobe -r v4l2loopback && sudo modprobe v4l2loopback      # close the applications before
+```
+
+Test it with `lab/run.sh lab/tests/lb-max-buffers.sh`: the script builds both modules and loads them in the virtual machine. Do not run the
+test with the original module on a machine that you use.
+
+**Without an update**, give the control device to root only, for example with a rule in `/etc/udev/rules.d/61-v4l2loopback.rules`:
+
+```text
+KERNEL=="v4l2loopback", GROUP="root", MODE="0600"
+```
+
+The bug is already known and corrected, so it is not necessary to report it. For a new one, the file `SECURITY.md` of the project asks for a
+*confidential* issue on its GitLab server.
 
 ## An old bug: the camera that stays invisible {#stuck-camera}
 

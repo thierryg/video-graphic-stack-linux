@@ -1,0 +1,12 @@
+== patched
+SIZES: structure 4584 bytes, buffers[] ends at 4112, 64 entries end at 7696
+add -b 4: max_buffers is 4
+add -b 32: max_buffers is 32
+add -b 33: max_buffers is 32
+add -b 64: max_buffers is 32
+== original
+SIZES: structure 4584 bytes, buffers[] ends at 4112, 64 entries end at 7696
+add -b 4: max_buffers is 4
+add -b 32: max_buffers is 32
+add -b 33: max_buffers is 33
+add -b 64: max_buffers is 64

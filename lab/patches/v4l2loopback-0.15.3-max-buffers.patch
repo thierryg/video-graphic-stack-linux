@@ -1,0 +1,27 @@
+v4l2loopback 0.15.3: limit max_buffers of the ADD ioctl to MAX_BUFFERS (32)
+
+v4l2_loopback_add() copies max_buffers from user space to dev->buffer_count
+without an upper limit. The loop that initializes dev->buffers[], an array of
+MAX_BUFFERS elements, then writes after the end of the array, and after the end of the
+allocated structure if the value is large enough. The module parameter is already limited.
+
+Backport of the upstream commit 2d85b8bb7d (2026-06-24), released in 0.15.4.
+Origin: https://github.com/v4l2loopback/v4l2loopback/commit/2d85b8bb7d
+License: GPL-2.0-or-later, as v4l2loopback.
+
+Apply:  patch -p1 < v4l2loopback-0.15.3-max-buffers.patch
+---
+diff --git a/v4l2loopback.c b/v4l2loopback.c
+--- a/v4l2loopback.c
++++ b/v4l2loopback.c
+@@ -2762,6 +2762,10 @@ static int v4l2_loopback_add(struct v4l2_loopback_config *conf, int *ret_nr)
+ 
+ 	int nr = -1;
+ 
++	/* Fix: Ensure buffer count does not exceed the statically allocated array size */
++	if (_max_buffers > MAX_BUFFERS)
++		_max_buffers = MAX_BUFFERS;
++
+ 	if (conf) {
+ 		const int output_nr = conf->output_nr;
+ #ifdef SPLIT_DEVICES

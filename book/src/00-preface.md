@@ -55,7 +55,7 @@ no GPU, so its OpenGL results come from llvmpipe, a software renderer.
 | GTK, Qt | 4.24.2, 6.12 |
 | PipeWire, libinput | 1.6.12, 1.33.1 |
 | VLC and libVLC | 3.0.24 |
-| v4l2loopback | 0.15.3 |
+| v4l2loopback | 0.15.4 (2026-06-24). The tests used 0.15.3: see [its bug](#max-buffers-bug) |
 
 ## Sources and license {#license}
 

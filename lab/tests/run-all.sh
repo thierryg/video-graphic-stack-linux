@@ -17,6 +17,6 @@ lab/run.sh lab/tests/loopback-internals.sh >"$log/internals" 2>&1 &
 for p in 1 2 3; do lab/run.sh lab/tests/codecs.sh $p >"$log/codecs-$p" 2>&1 & done
 lab/run.sh lab/tests/loopctl.sh >"$log/loopctl" 2>&1 &
 lab/run.sh lab/tests/gl-camera.sh >"$log/gl-camera" 2>&1 &
-for t in gpu lcd; do lab/run.sh lab/tests/$t.sh >"$log/$t" 2>&1 & done
+for t in gpu lcd lb-max-buffers; do lab/run.sh lab/tests/$t.sh >"$log/$t" 2>&1 & done
 wait
 for f in "$log"/*; do echo "===== ${f##*/}"; cat "$f"; done

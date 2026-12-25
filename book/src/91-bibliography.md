@@ -19,6 +19,7 @@ Web pages were consulted in December 2026.
 ## v4l2loopback and virtual cameras {.unnumbered}
 
 9. v4l2loopback, source code version 0.15.3 and documentation. <https://github.com/v4l2loopback/v4l2loopback>
+   Correction of `max_buffers`: <https://github.com/v4l2loopback/v4l2loopback/commit/2d85b8bb7d>
 10. Chromium, `video_capture_device_factory_v4l2.cc` and `v4l2_capture_delegate.cc`. <https://source.chromium.org/>
 11. Mozilla bug 2007675, virtual cameras with PipeWire. <https://bugzilla.mozilla.org/show_bug.cgi?id=2007675>
 12. Red Hat bug 2412269. <https://bugzilla.redhat.com/show_bug.cgi?id=2412269>
