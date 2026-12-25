@@ -1,0 +1,22 @@
+$ vlc-play clip.mp4
+libVLC 3.0.24 Vetinari
+  0.0 s  0x0  decoded 0  displayed 0  lost 0
+event: MediaPlayerOpening
+event: MediaPlayerPlaying
+  0.0 s  640x360  decoded 1  displayed 0  lost 0
+event: MediaPlayerVout
+event: MediaPlayerVout
+event: MediaPlayerVout
+  0.7 s  640x360  decoded 89  displayed 18  lost 0
+  1.7 s  640x360  decoded 139  displayed 43  lost 0
+  2.7 s  640x360  decoded 189  displayed 68  lost 0
+  3.7 s  640x360  decoded 239  displayed 93  lost 0
+  4.6 s  640x360  decoded 251  displayed 96  lost 0
+event: MediaPlayerEndReached
+$ vlc-to-vcam /dev/video10 640 360 clip.mp4 &   v4l2-capture /dev/video10 640 360 YUYV 50
+/dev/video10: 640x360 YUYV stride=1280 size=460800
+50 frames, 25.00 fps, 0 lost
+125 frames sent to /dev/video10
+$ vlc_snapshot.py clip.mp4 shot.png
+saved /tmp/shot.png
+/tmp/shot.png: PNG image data, 640 x 360, 8-bit/color RGB, non-interlaced

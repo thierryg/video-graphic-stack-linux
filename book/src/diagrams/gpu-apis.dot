@@ -1,0 +1,9 @@
+digraph gpu {
+  rankdir=TB; node [shape=box, style="rounded,filled", fillcolor="#e9f0fb", color="#4a6fa5", fontname="DejaVu Sans", fontsize=10]; edge [color="#4a6fa5"];
+  cv [label="OpenCV, FFmpeg, PyTorch", fillcolor="#e8f5e4", color="#5a9a4a"]; own [label="Your program", fillcolor="#e8f5e4", color="#5a9a4a"];
+  cuda [label="CUDA\nCUDA C++ to PTX"]; hip [label="HIP\nCUDA-like C++"]; sycl [label="SYCL\nstandard C++"]; cl [label="OpenCL\nOpenCL C, SPIR-V"]; vk [label="Vulkan, OpenGL compute\nGLSL, SPIR-V"];
+  own -> cuda; own -> hip; own -> sycl; own -> cl; own -> vk; cv -> cuda; cv -> cl; cv -> vk;
+  nv [label="libcuda\nnvidia-uvm", fillcolor="#fdf3dc", color="#c9a34a"]; rocm [label="ROCm runtime\namdkfd", fillcolor="#fdf3dc", color="#c9a34a"];
+  lz [label="Level Zero, OpenCL\ni915, xe", fillcolor="#fdf3dc", color="#c9a34a"]; mesa [label="Mesa: Rusticl, RADV, ANV, NVK\nDRM render node", fillcolor="#fdf3dc", color="#c9a34a"]; pocl [label="PoCL, llvmpipe\nCPU", fillcolor="#fdf3dc", color="#c9a34a"];
+  cuda -> nv; hip -> rocm; hip -> nv; sycl -> lz; sycl -> nv; sycl -> rocm; cl -> nv; cl -> rocm; cl -> lz; cl -> mesa; cl -> pocl; vk -> mesa; vk -> nv; vk -> pocl;
+}

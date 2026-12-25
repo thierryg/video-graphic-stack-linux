@@ -1,0 +1,17 @@
+digraph g {
+  graph [fontname="DejaVu Sans", fontsize=10, nodesep=0.3, ranksep=0.42, rankdir=TB];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", margin="0.14,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  node [shape=record, style=filled];
+  md [label="{media_device|/dev/mediaN\lentities, links\l}"];
+  vd [label="{v4l2_device|list of subdevs\lctrl_handler\lrelease()\l}"];
+  sd [label="{v4l2_subdev|sensor, bridge, lens\lpad ops, video ops\l}"];
+  vdev [label="{video_device|/dev/videoN\lfops, ioctl_ops\ldevice_caps\l}"];
+  fh [label="{v4l2_fh|one per open()\levent queue\l}"];
+  q [label="{vb2_queue|type, io_modes\lops, mem_ops\lstate\l}"];
+  b [label="{vb2_buffer|planes[]\lstate\l}"];
+  h [label="{v4l2_ctrl_handler|list of v4l2_ctrl\l}"];
+  m [label="{vb2_mem_ops|vmalloc\ldma-contig, dma-sg\l}"];
+
+  md->vd [dir=back,arrowtail=odiamond]; vd->sd [dir=back,arrowtail=diamond,label="0..n"]; vd->vdev [dir=back,arrowtail=diamond,label="1..n"]; vd->h; vdev->fh [label="0..n"]; vdev->q; q->b [dir=back,arrowtail=diamond,label="2..n"]; q->m;
+}

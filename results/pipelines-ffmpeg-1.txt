@@ -1,0 +1,10 @@
+ffmpeg test: ok
+ffmpeg raw: ok
+ffmpeg mirror: ok
+ffmpeg text: ok
+ffmpeg zoom: ok
+ffmpeg blur: ok
+ffmpeg green: ok
+ffmpeg screen: ok
+ffmpeg pip: ok
+ffmpeg mosaic: ok

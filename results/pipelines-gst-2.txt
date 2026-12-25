@@ -1,0 +1,9 @@
+gst file: ok
+gst image: ok
+gst fanout: ok
+gst mjpeg: ok
+gst h264: ok
+gst rtp: ok
+gst record: ok
+gst tofile: ok
+gst tortp: ok

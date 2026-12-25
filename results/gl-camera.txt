@@ -1,0 +1,7 @@
+copy, llvmpipe (LLVM 19.1.7, 256 bits): 60 frames 640x480, 24.1 fps, 5 dropped, 11.61 ms per frame, frame age 9.81 ms
+dmabuf, llvmpipe (LLVM 19.1.7, 256 bits): 60 frames 640x480, 24.3 fps, 5 dropped, 11.73 ms per frame, frame age 8.20 ms
+window, llvmpipe (LLVM 19.1.7, 256 bits): 60 frames 640x480, 19.0 fps, 7 dropped, 25.05 ms per frame, frame age 1.22 ms
+gains: R 1.82  G 1.00  B 1.55
+PSNR against the original scene: 51.4 dB
+raw frame: 307200 bytes
+gains: R 0.95  G 1.00  B 0.91

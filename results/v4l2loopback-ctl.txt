@@ -1,0 +1,50 @@
+$ v4l2loopback-ctl --version
+v4l2loopback-ctl v0.15.3
+v4l2loopback sysfs v0.15.3
+v4l2loopback module v0.15.3
+
+$ v4l2loopback-ctl add --name Virtual Camera --exclusive-caps 1 /dev/video10
+/dev/video10
+
+$ v4l2loopback-ctl add --name Second Camera --exclusive-caps 1 --max-width 1920 --max-height 1080 /dev/video11
+/dev/video11
+
+$ v4l2loopback-ctl list
+OUTPUT       	CAPTURE      	NAME
+/dev/video10 	/dev/video10 	Virtual Camera
+/dev/video11 	/dev/video11 	Second Camera
+
+$ v4l2loopback-ctl query /dev/video10
+/dev/video10
+	capture_device#  : 10
+	output_device#   : 10
+	card_label       : Virtual Camera
+	min_width        : 2
+	max_width        : 8192
+	min_height       : 1
+	max_height       : 8192
+	announce_all_caps: 0
+	max_buffers      : 2
+	max_openers      : 10
+	debug            : 0
+
+$ v4l2loopback-ctl set-caps /dev/video11 YUYV:640x480@25/1
+
+$ v4l2loopback-ctl get-caps /dev/video11
+YUYV:640x480@25/1
+
+$ v4l2loopback-ctl set-fps /dev/video11 15
+
+$ v4l2loopback-ctl get-fps /dev/video11
+15/1
+
+# exclusive_caps before, during and after a producer:
+idle:    Video Output
+feeding: Video Capture
+stopped: Video Output
+
+$ v4l2loopback-ctl delete /dev/video10 /dev/video11
+
+$ v4l2loopback-ctl list
+no loopback devices found
+

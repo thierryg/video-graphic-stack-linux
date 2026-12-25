@@ -1,0 +1,38 @@
+$ insmod vcam_min.ko; dmesg | tail -n1
+[    4.012276] vcam_min: registered as video0
+
+$ v4l2-ctl -d /dev/video0 --info --list-formats-ext
+Driver Info:
+	Driver name      : vcam_min
+	Card type        : Minimal Virtual Camera
+	Bus info         : platform:vcam_min
+	Driver version   : 6.12.122
+	Capabilities     : 0x85200001
+		Video Capture
+		Read/Write
+		Streaming
+		Extended Pix Format
+		Device Capabilities
+	Device Caps      : 0x05200001
+		Video Capture
+		Read/Write
+		Streaming
+		Extended Pix Format
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture
+
+	[0]: 'YUYV' (YUYV 4:2:2)
+		Size: Discrete 640x480
+			Interval: Discrete 0.033s (30.000 fps)
+
+$ v4l2-capture /dev/video0 640 480 YUYV 60 >out.yuv
+/dev/video0: 640x480 YUYV stride=1280 size=614400
+60 frames, 29.99 fps, 0 lost
+
+$ v4l2-luma /dev/video0 4
+640x480 stride 1280
+frame    0 t=6.099019 mean luma 128.1
+frame    1 t=6.132430 mean luma 128.2
+frame    2 t=6.165997 mean luma 128.2
+frame    3 t=6.199060 mean luma 128.2
+rmmod vcam_min: ok

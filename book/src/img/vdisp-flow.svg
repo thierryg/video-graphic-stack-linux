@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="899" height="448" viewBox="0 0 899 448" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+<title>A frame through vdisp_min</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3d6299"/></marker><marker id="arr-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#7d8fa8" stroke-width="1.5"/></marker></defs>
+<line x1="73.0" y1="47.0" x2="73.0" y2="401.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="320.4" y1="47.0" x2="320.4" y2="401.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="582.1" y1="47.0" x2="582.1" y2="401.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="826.2" y1="47.0" x2="826.2" y2="401.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="73.0" y1="91.0" x2="317.4" y2="91.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="196.7" y="86.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">atomic commit (FB_ID, FB_DAMAGE_CLIPS)</text>
+<line x1="320.4" y1="121.0" x2="579.1" y2="121.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="451.3" y="116.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">vdisp_plane_check()</text>
+<path d="M320.4,139.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="354.4" y="148.0" font-size="10.5" fill="#1d1d1f">begin_fb_access: map the framebuffer</text>
+<line x1="320.4" y1="187.0" x2="579.1" y2="187.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="451.3" y="182.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">vdisp_plane_update()</text>
+<path d="M582.1,205.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="616.1" y="214.0" font-size="10.5" fill="#1d1d1f">drm_atomic_helper_damage_merged()</text>
+<path d="M582.1,241.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="616.1" y="250.0" font-size="10.5" fill="#1d1d1f">drm_dev_enter()</text>
+<line x1="582.1" y1="289.0" x2="823.2" y2="289.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="704.1" y="284.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">vdisp_transfer(): damaged lines</text>
+<line x1="826.2" y1="319.0" x2="585.1" y2="319.0" stroke="#7d8fa8" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arr-d)"/>
+<text x="704.1" y="314.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">transfer finished</text>
+<path d="M582.1,337.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="616.1" y="346.0" font-size="10.5" fill="#1d1d1f">drm_dev_exit()</text>
+<line x1="320.4" y1="385.0" x2="76.0" y2="385.0" stroke="#7d8fa8" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arr-d)"/>
+<text x="196.7" y="380.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">flip complete</text>
+<rect x="18.0" y="18" width="110.0" height="29" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="73.0" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Compositor</text>
+<rect x="263.4" y="18" width="114.2" height="29" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="320.4" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Atomic helpers</text>
+<rect x="527.1" y="18" width="110.0" height="29" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="582.1" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">vdisp_min</text>
+<rect x="771.2" y="18" width="110.0" height="29" rx="7" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.2"/>
+<text x="826.2" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Panel</text>
+<rect x="18.0" y="401" width="110.0" height="29" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="73.0" y="419.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Compositor</text>
+<rect x="263.4" y="401" width="114.2" height="29" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="320.4" y="419.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Atomic helpers</text>
+<rect x="527.1" y="401" width="110.0" height="29" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="582.1" y="419.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">vdisp_min</text>
+<rect x="771.2" y="401" width="110.0" height="29" rx="7" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.2"/>
+<text x="826.2" y="419.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Panel</text>
+</svg>

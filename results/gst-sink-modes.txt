@@ -1,0 +1,12 @@
+buffers=2 mode=default       drop-allocation=no   frames read=20/20  
+buffers=2 mode=default       drop-allocation=yes  frames read=20/20  
+buffers=2 mode=io-mode=rw    drop-allocation=no   frames read=0/20  
+buffers=2 mode=io-mode=rw    drop-allocation=yes  frames read=0/20  
+buffers=2 mode=io-mode=mmap  drop-allocation=no   frames read=20/20  
+buffers=2 mode=io-mode=mmap  drop-allocation=yes  frames read=20/20  
+buffers=8 mode=default       drop-allocation=no   frames read=20/20  
+buffers=8 mode=default       drop-allocation=yes  frames read=20/20  
+buffers=8 mode=io-mode=rw    drop-allocation=no   frames read=0/20  
+buffers=8 mode=io-mode=rw    drop-allocation=yes  frames read=0/20  
+buffers=8 mode=io-mode=mmap  drop-allocation=no   frames read=20/20  
+buffers=8 mode=io-mode=mmap  drop-allocation=yes  frames read=20/20  

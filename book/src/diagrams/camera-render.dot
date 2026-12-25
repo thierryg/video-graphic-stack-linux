@@ -1,0 +1,10 @@
+digraph cam {
+  rankdir=TB; node [shape=box, style="rounded,filled", fillcolor="#e9f0fb", color="#4a6fa5", fontname="DejaVu Sans", fontsize=10]; edge [color="#4a6fa5", fontname="DejaVu Sans", fontsize=9];
+  scene [label="Scene, lens", fillcolor="#e8f5e4", color="#5a9a4a"]; sensor [label="Sensor\nexposure, gain, readout"]; isp [label="ISP\ndemosaic, 3A, noise"]; 
+  v4l2 [label="V4L2 buffer\ntimestamp, sequence"]; proc [label="Processing\nCPU, GPU, codec"]; scene2 [label="GPU composition\nYUV to RGB, scale, effects"];
+  comp [label="Compositor\nor direct scanout"]; kms [label="KMS plane, CRTC"]; mon [label="Monitor", fillcolor="#fdebe0", color="#c97a4a"];
+  stats [label="Statistics, 3A algorithms", fillcolor="#fdf3dc", color="#c9a34a"];
+  scene -> sensor [label="light"]; sensor -> isp [label="raw Bayer"]; isp -> v4l2 [label="NV12, YUYV"]; v4l2 -> proc [label="dma-buf"]; proc -> scene2 [label="dma-buf, texture"];
+  scene2 -> comp [label="buffer, fence, damage"]; comp -> kms [label="atomic commit"]; kms -> mon [label="scanout"];
+  isp -> stats; stats -> sensor [label="exposure, gain", constraint=false];
+}

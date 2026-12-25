@@ -1,0 +1,16 @@
+digraph g {
+  graph [fontname="DejaVu Sans", fontsize=10, nodesep=0.3, ranksep=0.42, rankdir=TB];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", margin="0.14,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  node [shape=record, style=filled];
+  d [label="{struct vdisp|plugged\lpanel, frames\l}"];
+  dr [label="{drm_driver|GEM, MODESET, ATOMIC\lshmem GEM helpers\l}"];
+  p [label="{drm_plane|XRGB8888\latomic_check, atomic_update\l}"];
+  c [label="{drm_crtc|mode_valid\latomic_enable, atomic_disable\l}"];
+  e [label="{drm_encoder|type NONE\l}"];
+  k [label="{drm_connector|type USB\lget_modes, detect\l}"];
+  t [label="{vdisp_transfer()|your transport\ldamaged lines only\l}"];
+  s [label="{/dev/vdisp0|simulated panel\l}"];
+
+  dr->d; d->p [dir=back,arrowtail=diamond]; p->t; t->s; p->c; c->e; e->k;
+}

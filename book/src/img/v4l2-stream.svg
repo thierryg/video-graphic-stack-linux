@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="771" height="708" viewBox="0 0 771 708" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+<title>V4L2 streaming with mmap buffers</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3d6299"/></marker><marker id="arr-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#7d8fa8" stroke-width="1.5"/></marker></defs>
+<line x1="73.0" y1="47.0" x2="73.0" y2="661.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="291.0" y1="47.0" x2="291.0" y2="661.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="526.7" y1="47.0" x2="526.7" y2="661.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="697.7" y1="47.0" x2="697.7" y2="661.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="73.0" y1="91.0" x2="288.0" y2="91.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="182.0" y="86.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">VIDIOC_S_FMT, VIDIOC_S_PARM</text>
+<line x1="73.0" y1="121.0" x2="288.0" y2="121.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="182.0" y="116.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">VIDIOC_REQBUFS (count=4, MMAP)</text>
+<line x1="291.0" y1="151.0" x2="523.7" y2="151.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="408.9" y="146.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">queue_setup()</text>
+<line x1="73.0" y1="181.0" x2="288.0" y2="181.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="182.0" y="176.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">VIDIOC_QUERYBUF + mmap(), 4 times</text>
+<line x1="73.0" y1="211.0" x2="288.0" y2="211.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="182.0" y="206.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">VIDIOC_QBUF, 4 times</text>
+<line x1="291.0" y1="241.0" x2="523.7" y2="241.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="408.9" y="236.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">buf_prepare(), buf_queue()</text>
+<line x1="73.0" y1="271.0" x2="288.0" y2="271.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="182.0" y="266.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">VIDIOC_STREAMON</text>
+<line x1="291.0" y1="301.0" x2="523.7" y2="301.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="408.9" y="296.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">start_streaming()</text>
+<line x1="526.7" y1="331.0" x2="694.7" y2="331.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="612.2" y="326.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">start DMA</text>
+<rect x="9.0" y="337.0" width="752.7" height="20" fill="#e8eef7" stroke="#c5d3e8" rx="3"/>
+<text x="18.0" y="351.0" font-size="10.5" font-weight="bold" fill="#2c4a75">for each frame</text>
+<line x1="697.7" y1="395.0" x2="529.7" y2="395.0" stroke="#7d8fa8" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arr-d)"/>
+<text x="612.2" y="390.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">interrupt: frame complete</text>
+<line x1="526.7" y1="425.0" x2="294.0" y2="425.0" stroke="#7d8fa8" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arr-d)"/>
+<text x="408.9" y="420.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">vb2_buffer_done(DONE)</text>
+<line x1="291.0" y1="455.0" x2="76.0" y2="455.0" stroke="#7d8fa8" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arr-d)"/>
+<text x="182.0" y="450.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">poll() returns POLLIN</text>
+<line x1="73.0" y1="485.0" x2="288.0" y2="485.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="182.0" y="480.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">VIDIOC_DQBUF</text>
+<path d="M73.0,503.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="107.0" y="512.0" font-size="10.5" fill="#1d1d1f">process the pixels</text>
+<line x1="73.0" y1="551.0" x2="288.0" y2="551.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="182.0" y="546.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">VIDIOC_QBUF</text>
+<rect x="9.0" y="557.0" width="752.7" height="20" fill="#e8eef7" stroke="#c5d3e8" rx="3"/>
+<text x="18.0" y="571.0" font-size="10.5" font-weight="bold" fill="#2c4a75">end</text>
+<line x1="73.0" y1="615.0" x2="288.0" y2="615.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="182.0" y="610.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">VIDIOC_STREAMOFF</text>
+<line x1="291.0" y1="645.0" x2="523.7" y2="645.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="408.9" y="640.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">stop_streaming(): return all buffers</text>
+<rect x="18.0" y="18" width="110.0" height="29" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="73.0" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Application</text>
+<rect x="224.3" y="18" width="133.5" height="29" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="291.0" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">V4L2 core and vb2</text>
+<rect x="471.7" y="18" width="110.0" height="29" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="526.7" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Driver</text>
+<rect x="642.7" y="18" width="110.0" height="29" rx="7" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.2"/>
+<text x="697.7" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Hardware</text>
+<rect x="18.0" y="661" width="110.0" height="29" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="73.0" y="679.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Application</text>
+<rect x="224.3" y="661" width="133.5" height="29" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="291.0" y="679.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">V4L2 core and vb2</text>
+<rect x="471.7" y="661" width="110.0" height="29" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="526.7" y="679.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Driver</text>
+<rect x="642.7" y="661" width="110.0" height="29" rx="7" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.2"/>
+<text x="697.7" y="679.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Hardware</text>
+</svg>

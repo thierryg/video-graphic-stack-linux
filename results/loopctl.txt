@@ -1,0 +1,59 @@
+$ loopctl version
+0.15.3
+$ loopctl add /dev/video10 name=Test_camera exclusive_caps=1 max_buffers=4 max_openers=5 max_width=1920
+/dev/video10
+$ loopctl add /dev/video10
+(failed)
+$ loopctl list
+/dev/video10	Test_camera	output	any
+$ loopctl query /dev/video10
+device: /dev/video10
+name: Test_camera
+width: 2-1920
+height: 1-8192
+max_buffers: 4
+max_openers: 5
+exclusive_caps: 1
+$ loopctl get-caps /dev/video10
+any
+$ loopctl set-caps /dev/video10 YUYV:640x480@25
+$ loopctl get-caps /dev/video10
+YUYV:640x480@25
+$ loopctl get-fps /dev/video10
+25/1
+$ loopctl set-fps /dev/video10 30000/1001
+$ loopctl get-fps /dev/video10
+30000/1001
+$ loopctl list
+/dev/video10	Test_camera	capture	YUYV:640x480@30000/1001
+$ loopctl timeout-image /dev/video10 150 /tmp/q.raw
+$ loopctl add max_buffers=64
+(failed)
+$ loopctl query /dev/video99
+(failed)
+timeout frames: present
+$ loopctl delete /dev/video10
+
+C: same output as C
+C++23: same output as C
+Go: same output as C
+Rust: same output as C
+Python: same output as C
+Node.js: same output as C
+
+# reference: v4l2loopback-ctl
+OUTPUT       	CAPTURE      	NAME
+/dev/video10 	/dev/video10 	Test_camera
+YUYV:640x480@25/1
+/dev/video10
+	capture_device#  : 10
+	output_device#   : 10
+	card_label       : Test_camera
+	min_width        : 2
+	max_width        : 8192
+	min_height       : 1
+	max_height       : 8192
+	announce_all_caps: 0
+	max_buffers      : 4
+	max_openers      : 10
+	debug            : 0

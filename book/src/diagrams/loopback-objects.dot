@@ -1,0 +1,14 @@
+digraph g {
+  graph [fontname="DejaVu Sans", fontsize=10, nodesep=0.3, ranksep=0.42, rankdir=TB];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", margin="0.14,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  node [shape=record, style=filled];
+  dev [label="{v4l2_loopback_device|pix_format, capture_param\limage: one vmalloc area\lbuffers[32], buffer_count = 2\lbufpos2index[], write_position\lformat_tokens, stream_tokens\lkeep_format, sustain_framerate, timeout\lsustain_timer, timeout_timer\lread_event (wait queue)\l}"];
+  op [label="{v4l2_loopback_opener|format_token, stream_token\lread_position, reread_count\lio_method: NONE, MMAP, FILE, TIMEOUT\lfh: v4l2_fh (events)\l}"];
+  buf [label="{v4l2l_buffer|buffer: v4l2_buffer\llist_head (outbufs_list)\luse_count (mappings)\l}"];
+  vdev [label="{video_device|/dev/videoN, sysfs attributes\l}"];
+  ctl [label="{miscdevice|/dev/v4l2loopback\lADD, REMOVE, QUERY, VERSION\l}"];
+  idr [label="{v4l2loopback_index_idr|number to device\l}"];
+
+  ctl->idr; idr->dev [label="0..n"]; dev->vdev [label="1"]; dev->buf [dir=back,arrowtail=diamond,label="1..32"]; op->dev [label="at most max_openers"]; 
+}

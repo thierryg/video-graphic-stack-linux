@@ -1,0 +1,16 @@
+title: A GPU frame on X11 with DRI3 and Present
+participant A "Client (Mesa)" app
+participant X "X server" host
+participant M "Compositing manager" peer
+participant K "DRM/KMS" kernel
+A -> X : DRI3Open
+X --> A : file descriptor of the GPU
+A -> A : render into a GBM buffer
+A -> X : DRI3PixmapFromBuffers (dma-buf fd)
+A -> X : PresentPixmap (target MSC, sync objects)
+X -> X : copy to the redirected window pixmap
+X --> M : DamageNotify
+M -> X : draw the scene, PresentPixmap (full screen)
+X -> K : page flip
+K --> X : flip event
+X --> A : PresentCompleteNotify, PresentIdleNotify

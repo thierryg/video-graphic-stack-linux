@@ -1,0 +1,8 @@
+# Everything needed to build the book, pinned to a Debian release.
+#   docker build -t lab/video-book -f docker/Dockerfile.book docker
+#   make book-docker
+FROM debian:trixie-slim
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      python3 python3-pygments pandoc graphviz weasyprint fonts-dejavu make \
+ && rm -rf /var/lib/apt/lists/*
+WORKDIR /work

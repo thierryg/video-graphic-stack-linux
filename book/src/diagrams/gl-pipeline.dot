@@ -1,0 +1,9 @@
+digraph gl {
+  rankdir=TB; node [shape=box, style="rounded,filled", fillcolor="#e9f0fb", color="#4a6fa5", fontname="DejaVu Sans", fontsize=10]; edge [color="#4a6fa5", fontname="DejaVu Sans", fontsize=9];
+  prog [fillcolor="#e8f5e4", color="#5a9a4a", label="Vertex buffers, uniforms, textures"];
+  vs [label="Vertex shader", fillcolor="#fdf3dc", color="#c9a34a"]; tess [label="Tessellation, geometry shaders\n(optional)", fillcolor="#fdf3dc", color="#c9a34a"];
+  clip [label="Clipping, division by w, viewport"]; ras [label="Rasterizer\ninterpolates the varyings"];
+  fs [label="Fragment shader", fillcolor="#fdf3dc", color="#c9a34a"]; test [label="Depth, stencil, blending"];
+  fb [label="Framebuffer: window or FBO", fillcolor="#fdebe0", color="#c97a4a"];
+  prog -> vs [label="glDrawArrays()"]; vs -> tess -> clip -> ras -> fs -> test -> fb; fb -> prog [style=dashed, label="texture of the next pass", constraint=false];
+}

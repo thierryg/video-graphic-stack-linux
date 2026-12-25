@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="788" height="370" viewBox="0 0 788 370" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+<title>A monitor is connected</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3d6299"/></marker><marker id="arr-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#7d8fa8" stroke-width="1.5"/></marker></defs>
+<line x1="73.0" y1="47.0" x2="73.0" y2="323.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="314.6" y1="47.0" x2="314.6" y2="323.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="520.8" y1="47.0" x2="520.8" y2="323.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="715.4" y1="47.0" x2="715.4" y2="323.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="73.0" y1="91.0" x2="311.6" y2="91.0" stroke="#7d8fa8" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arr-d)"/>
+<text x="193.8" y="86.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">HPD line goes high</text>
+<path d="M314.6,109.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="348.6" y="118.0" font-size="10.5" fill="#1d1d1f">hotplug work: detect()</text>
+<line x1="314.6" y1="157.0" x2="76.0" y2="157.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="193.8" y="152.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">read the EDID (DDC, I2C address 0x50)</text>
+<line x1="314.6" y1="187.0" x2="517.8" y2="187.0" stroke="#7d8fa8" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arr-d)"/>
+<text x="417.7" y="182.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">uevent: HOTPLUG=1, CONNECTOR=id</text>
+<line x1="520.8" y1="217.0" x2="712.4" y2="217.0" stroke="#7d8fa8" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arr-d)"/>
+<text x="618.1" y="212.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">change event of subsystem drm</text>
+<line x1="715.4" y1="247.0" x2="317.6" y2="247.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="515.0" y="242.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">DRM_IOCTL_MODE_GETCONNECTOR</text>
+<line x1="314.6" y1="277.0" x2="712.4" y2="277.0" stroke="#7d8fa8" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arr-d)"/>
+<text x="515.0" y="272.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">status, modes, EDID property</text>
+<line x1="715.4" y1="307.0" x2="317.6" y2="307.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="515.0" y="302.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">atomic commit (ALLOW_MODESET)</text>
+<rect x="18.0" y="18" width="110.0" height="29" rx="7" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.2"/>
+<text x="73.0" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Monitor</text>
+<rect x="259.6" y="18" width="110.0" height="29" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="314.6" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">DRM driver</text>
+<rect x="465.8" y="18" width="110.0" height="29" rx="7" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.2"/>
+<text x="520.8" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">udev</text>
+<rect x="660.4" y="18" width="110.0" height="29" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="715.4" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Compositor</text>
+<rect x="18.0" y="323" width="110.0" height="29" rx="7" fill="#fdf0e6" stroke="#b5652b" stroke-width="1.2"/>
+<text x="73.0" y="341.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Monitor</text>
+<rect x="259.6" y="323" width="110.0" height="29" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="314.6" y="341.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">DRM driver</text>
+<rect x="465.8" y="323" width="110.0" height="29" rx="7" fill="#eef3fb" stroke="#4a6fa5" stroke-width="1.2"/>
+<text x="520.8" y="341.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">udev</text>
+<rect x="660.4" y="323" width="110.0" height="29" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="715.4" y="341.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Compositor</text>
+</svg>

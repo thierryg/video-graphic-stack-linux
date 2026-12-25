@@ -1,0 +1,14 @@
+title: One frame of a Wayland client
+participant A "Client" app
+participant C "Compositor" host
+participant K "DRM/KMS" kernel
+A -> C : wl_surface.frame (request a callback)
+A -> C : wl_surface.attach(buffer), damage_buffer
+A -> C : wl_surface.commit
+note C : state is applied atomically
+C -> C : compose with GL or Vulkan, or assign a plane
+C -> K : atomic commit
+K --> C : flip complete
+C --> A : wl_callback.done: draw the next frame
+C --> A : wl_buffer.release: buffer can be reused
+C --> A : wp_presentation_feedback.presented

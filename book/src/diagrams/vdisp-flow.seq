@@ -1,0 +1,15 @@
+title: A frame through vdisp_min
+participant C "Compositor" app
+participant A "Atomic helpers" kernel
+participant D "vdisp_min" kernel
+participant P "Panel" ctrl
+C -> A : atomic commit (FB_ID, FB_DAMAGE_CLIPS)
+A -> D : vdisp_plane_check()
+A -> A : begin_fb_access: map the framebuffer
+A -> D : vdisp_plane_update()
+D -> D : drm_atomic_helper_damage_merged()
+D -> D : drm_dev_enter()
+D -> P : vdisp_transfer(): damaged lines
+P --> D : transfer finished
+D -> D : drm_dev_exit()
+A --> C : flip complete

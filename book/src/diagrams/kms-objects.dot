@@ -1,0 +1,18 @@
+digraph g {
+  graph [fontname="DejaVu Sans", fontsize=10, nodesep=0.3, ranksep=0.42, rankdir=TB];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", margin="0.14,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  node [shape=record, style=filled];
+  dev [label="{drm_device|mode_config\l}"];
+  fb [label="{drm_framebuffer|width, height\lformat, modifier\lpitches[], offsets[]\l}"];
+  gem [label="{drm_gem_object|size\ldma_buf\l}"];
+  plane [label="{drm_plane|type: primary, overlay, cursor\lSRC_X/Y/W/H (16.16)\lCRTC_X/Y/W/H\lIN_FENCE_FD\l}"];
+  crtc [label="{drm_crtc|MODE_ID, ACTIVE\lGAMMA_LUT, CTM\lVRR_ENABLED\l}"];
+  enc [label="{drm_encoder|possible_crtcs\l}"];
+  br [label="{drm_bridge|chain: HDMI, DSI, LVDS\l}"];
+  con [label="{drm_connector|type: HDMI-A, DP, eDP...\lEDID, status\llink-status, max bpc\l}"];
+  pan [label="{drm_panel|prepare, enable\l}"];
+
+  dev->plane [arrowtail=diamond,dir=back]; dev->crtc [arrowtail=diamond,dir=back]; dev->con [arrowtail=diamond,dir=back];
+  plane->fb [label="FB_ID"]; fb->gem [label="1..4"]; plane->crtc [label="CRTC_ID"]; crtc->enc [label="1..n"]; enc->br; br->con; br->pan [style=dashed]; con->crtc [label="CRTC_ID",constraint=false];
+}

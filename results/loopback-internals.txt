@@ -1,0 +1,28 @@
+# 1. two consumers at the same time
+first:  60 frames, 29.99 fps, 0 lost
+second: VIDIOC_S_FMT: Device or resource busy
+
+# 2. two producers
+VIDIOC_S_FMT: Invalid argument
+
+# 3. slow consumer (10 reads per second, producer at 30): sequence numbers
+REQBUFS: asked 4, got 2
+sequence: 0 3 6 9 12 15 18 21
+
+# 4. producer exits after 30 frames, consumer wants 35, 4 seconds allowed
+timeout=0: exit 1, 30 frames received, 0 of them the (zero) timeout image
+timeout=200: exit 0, 35 frames received, 5 of them the (zero) timeout image
+
+# 5. sustain_framerate: producer at 5 fps, nominal 30 fps
+sustain_framerate=0: 20 frames, 5.00 fps, 0 lost
+sustain_framerate=1: 20 frames, 23.73 fps, 0 lost
+
+# 6. keep_format: format and state survive the producer
+keep_format=0: state=output format=
+keep_format=1: state=capture format=YUYV:640x480@30
+
+# 7. on-demand producer
+  1.6 s  client connected: open the real camera here (0 frames so far)
+  3.7 s  client gone: close the real camera here (59 frames so far)
+60 frames, 16.05 fps, 0 lost
+59 frames produced

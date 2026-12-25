@@ -1,0 +1,19 @@
+digraph g {
+  graph [fontname="DejaVu Sans", fontsize=10, nodesep=0.3, ranksep=0.42, rankdir=LR];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", margin="0.14,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  w [label="Webcam\n/dev/video0",fillcolor="#fdf0e6",color="#b5652b"];
+  f [label="File, RTSP, test source",fillcolor="#fdf0e6",color="#b5652b"];
+  s [label="Screen (portal, x11grab)",fillcolor="#fdf0e6",color="#b5652b"];
+  ff [label="FFmpeg",fillcolor="#eef3fb"];
+  gs [label="GStreamer",fillcolor="#eef3fb"];
+  vl [label="libVLC (vmem)",fillcolor="#eef3fb"];
+  ob [label="OBS",fillcolor="#eef3fb"];
+  py [label="Your program",fillcolor="#eef3fb"];
+  lb [label="v4l2loopback\n/dev/video10",fillcolor="#fff4e0",color="#b5852b"];
+  b [label="Browser",fillcolor="#e6f4e6",color="#4a8a4a"];
+  z [label="Video call",fillcolor="#e6f4e6",color="#4a8a4a"];
+  p [label="PipeWire: several readers",fillcolor="#e6f4e6",color="#4a8a4a"];
+
+ w->ff; w->gs; f->ff; f->gs; f->vl; s->ob; w->py; ff->lb; gs->lb; vl->lb; ob->lb; py->lb; lb->b; lb->z [style=dashed]; lb->p [style=dashed];
+}

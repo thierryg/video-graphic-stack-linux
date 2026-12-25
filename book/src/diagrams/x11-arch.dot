@@ -1,0 +1,16 @@
+digraph g {
+  graph [fontname="DejaVu Sans", fontsize=10, nodesep=0.3, ranksep=0.42, rankdir=TB];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", margin="0.14,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  c1 [label="X client\n(Xlib or XCB)",fillcolor="#e6f4e6",color="#4a8a4a"];
+  c2 [label="GL or Vulkan client",fillcolor="#e6f4e6",color="#4a8a4a"];
+  wm [label="Window manager",fillcolor="#e6f4e6",color="#4a8a4a"];
+  cm [label="Compositing manager",fillcolor="#e6f4e6",color="#4a8a4a"];
+  x [label="X server (Xorg)\nDIX, extensions",fillcolor="#eef3fb"];
+  ddx [label="DDX: modesetting + glamor",fillcolor="#eef3fb"];
+  inp [label="xf86-input-libinput",fillcolor="#eef3fb"];
+  drm [label="DRM/KMS",fillcolor="#fff4e0",color="#b5852b"];
+  ev [label="evdev",fillcolor="#fff4e0",color="#b5852b"];
+
+ c1->x [label="core, RENDER, MIT-SHM"]; c2->x [label="DRI3 + Present (dma-buf)"]; wm->x [label="SubstructureRedirect"]; cm->x [label="Composite, Damage"]; x->ddx->drm; x->inp->ev; c2->drm [label="render node",style=dashed];
+}

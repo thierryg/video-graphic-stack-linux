@@ -1,0 +1,15 @@
+title: On-demand producer with the client usage event
+participant W "Real webcam" ctrl
+participant P "vcam-ondemand" app
+participant L "v4l2loopback" kernel
+participant B "Application" peer
+P -> L : S_FMT, write() one frame
+P -> L : VIDIOC_SUBSCRIBE_EVENT (client usage)
+note P : sleeps in poll(POLLPRI)
+B -> L : STREAMON (CAPTURE)
+L --> P : event, count = 1
+P -> W : open, start streaming (LED on)
+P -> L : frames
+B -> L : STREAMOFF or close()
+L --> P : event, count = 0
+P -> W : stop, close (LED off)

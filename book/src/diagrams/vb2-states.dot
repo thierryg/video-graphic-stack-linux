@@ -1,0 +1,8 @@
+digraph g {
+  graph [fontname="DejaVu Sans", fontsize=10, nodesep=0.3, ranksep=0.42, rankdir=LR];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", margin="0.14,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  node [shape=ellipse];
+  DEQUEUED [label="DEQUEUED\nowned by user space"]; QUEUED [label="QUEUED\nowned by vb2"]; ACTIVE [label="ACTIVE\nowned by the driver"]; DONE [label="DONE or ERROR\nready"];
+  DEQUEUED->QUEUED [label="VIDIOC_QBUF\nbuf_prepare()"]; QUEUED->ACTIVE [label="buf_queue()"]; ACTIVE->DONE [label="vb2_buffer_done()"]; DONE->DEQUEUED [label="VIDIOC_DQBUF"]; ACTIVE->QUEUED [label="start_streaming() failed",style=dashed];
+}

@@ -1,0 +1,8 @@
+{
+  "name": "video-examples",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Camera, display and virtual camera examples; no dependency",
+  "engines": { "node": ">=20" }
+}

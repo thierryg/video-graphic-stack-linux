@@ -1,0 +1,36 @@
+
+$ gadget-setup.sh plug
+
+$ lsusb -d 1209:
+Bus 001 Device 002: ID 1209:0001 Generic pid.codes Test PID
+
+$ dmesg | tail
+usb 1-1: new high-speed USB device number 2 using dummy_hcd
+usb 1-1: New USB device found, idVendor=1209, idProduct=0001, bcdDevice= 6.12
+usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+usb 1-1: Product: Emulated USB webcam
+usb 1-1: Manufacturer: Example
+usbcam_min 1-1:1.0: Emulated USB webcam registered as video0
+
+$ v4l2-ctl -d /dev/video0 --info
+Driver Info:
+	Driver name      : usbcam_min
+	Card type        : Emulated USB webcam
+	Bus info         : usb-dummy_hcd.0-1
+	Driver version   : 6.12.122
+	Capabilities     : 0x85200001
+
+$ v4l2-ctl -d /dev/video0 -c brightness=100
+
+$ v4l2-capture /dev/video0 320 240 YUYV 90
+/dev/video0: 320x240 YUYV stride=640 size=153600
+90 frames, 30.00 fps, 0 lost
+90 frames, 160 luma levels
+
+$ v4l2-compliance -d /dev/video0 -s 10 | tail
+Total for usbcam_min device /dev/video0: 57, Succeeded: 57, Failed: 0, Warnings: 0
+
+$ unplug while streaming
+reader exit status 1: VIDIOC_DQBUF: No such device
+/dev/video0 is gone
+rmmod usbcam_min: ok

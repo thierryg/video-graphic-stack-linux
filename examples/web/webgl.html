@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Camera in WebGL 2</title>
+<style>body { font: 14px sans-serif; margin: 1em } canvas { max-width: 100%; background: #000 }</style>
+<p><label>Effect <select id="effect"></select></label>
+   <label>Strength <input id="level" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+   <button id="start">Start the camera</button> <output id="info"></output></p>
+<canvas id="view" width="1280" height="720"></canvas>
+<script type="module">
+// Serve with: python3 -m http.server --bind 127.0.0.1 -d examples/web
+// Each effect is one GLSL function: it receives the texture coordinate and returns a color.
+const effects = {
+  mirror: 'return texture(frame, vec2(1.0 - p.x, p.y)).rgb;',
+  gray: 'return mix(at(p), vec3(dot(at(p), vec3(0.2126, 0.7152, 0.0722))), level);',
+  blur: `vec3 s = vec3(0); float n = 0.0;
+         for (int y = -4; y <= 4; y++) for (int x = -4; x <= 4; x++) {
+           float w = exp(-float(x * x + y * y) / 8.0);
+           s += w * at(p + vec2(x, y) * texel * level * 4.0); n += w; }
+         return s / n;`,
+  edges: `vec3 l = vec3(0.3, 0.6, 0.1); vec2 d = texel;
+          float gx = dot(at(p + vec2(d.x, 0)) - at(p - vec2(d.x, 0)), l);
+          float gy = dot(at(p + vec2(0, d.y)) - at(p - vec2(0, d.y)), l);
+          return vec3(length(vec2(gx, gy)) * 8.0 * level);`,
+  greenscreen: `vec3 c = at(p); float key = c.g - max(c.r, c.b);    // how green is it?
+                vec3 back = vec3(0.1, 0.2 + 0.3 * p.y, 0.6);
+                return mix(c, back, smoothstep(0.0, 0.3, key - 0.5 + level));`,
+};
+const canvas = document.querySelector('#view'), info = document.querySelector('#info');
+const select = document.querySelector('#effect'), level = document.querySelector('#level');
+for (const name of Object.keys(effects)) select.add(new Option(name));
+
+const gl = canvas.getContext('webgl2', { alpha: false, desynchronized: true });
+if (!gl) throw new Error('no WebGL 2: see chrome://gpu or about:support');
+
+function compile(type, source) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, '#version 300 es\n' + source);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+const vertex = compile(gl.VERTEX_SHADER, `out vec2 uv;
+  void main() { vec2 p = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0;
+                uv = vec2(p.x, 1.0 - p.y); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`);
+const programs = {};
+for (const [name, body] of Object.entries(effects)) {
+  const p = programs[name] = gl.createProgram();
+  gl.attachShader(p, vertex);
+  gl.attachShader(p, compile(gl.FRAGMENT_SHADER, `precision highp float;
+    uniform sampler2D frame; uniform vec2 texel; uniform float level; in vec2 uv; out vec4 color;
+    vec3 at(vec2 p) { return texture(frame, p).rgb; }
+    vec3 effect(vec2 p) { ${body} }
+    void main() { color = vec4(effect(uv), 1.0); }`));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+}
+gl.bindVertexArray(gl.createVertexArray());
+gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
+  [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+
+function draw(video) {
+  if (canvas.width !== video.videoWidth) [canvas.width, canvas.height] = [video.videoWidth, video.videoHeight];
+  const p = programs[select.value];
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.useProgram(p);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);   // the browser converts YUV to RGB
+  gl.uniform2f(gl.getUniformLocation(p, 'texel'), 1 / canvas.width, 1 / canvas.height);
+  gl.uniform1f(gl.getUniformLocation(p, 'level'), Number(level.value));
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+export async function start() {
+  const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720 } });
+  const video = document.createElement('video');
+  Object.assign(video, { srcObject: stream, muted: true, playsInline: true });
+  await video.play();
+  let frames = 0, t0 = performance.now();
+  // One call for each new camera frame, not for each refresh of the screen.
+  const next = () => {
+    draw(video);
+    if (++frames % 30 === 0) {
+      info.value = `${canvas.width}×${canvas.height}, ${(30000 / (performance.now() - t0)).toFixed(1)} fps`;
+      t0 = performance.now();
+    }
+    video.requestVideoFrameCallback(next);
+  };
+  video.requestVideoFrameCallback(next);
+  return { video, count: () => frames };
+}
+document.querySelector('#start').onclick = () => start().catch((e) => { info.value = e.message; });
+
+// canvas.captureStream(30) gives a MediaStream for WebRTC: a virtual camera inside the page.
+window.demo = { gl, canvas, start, select, effects: Object.keys(effects) };
+</script>
+</html>

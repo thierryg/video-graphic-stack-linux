@@ -1,0 +1,17 @@
+digraph g {
+  graph [fontname="DejaVu Sans", fontsize=10, nodesep=0.3, ranksep=0.42, rankdir=TB];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", margin="0.14,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  app [label="Your application",fillcolor="#e6f4e6",color="#4a8a4a"];
+  lib [label="libVLC: libvlc_instance, media,\nmedia_player, event_manager",fillcolor="#eef3fb"];
+  core [label="libVLCcore: input, clock, playlist, variables",fillcolor="#eef3fb"];
+  acc [label="access: file, http, rtsp, v4l2, screen",fillcolor="#fdf0e6",color="#b5652b"];
+  dem [label="demux: mkv, mp4, ts",fillcolor="#fdf0e6",color="#b5652b"];
+  dec [label="decoder: avcodec, vaapi, dav1d",fillcolor="#fdf0e6",color="#b5652b"];
+  flt [label="video filters, chroma converters",fillcolor="#fdf0e6",color="#b5652b"];
+  vout [label="vout: gl, xcb, wayland, vmem, vdummy",fillcolor="#fdf0e6",color="#b5652b"];
+  aout [label="aout: pulse, alsa",fillcolor="#fdf0e6",color="#b5652b"];
+  sout [label="stream output: transcode, rtp, http",fillcolor="#fdf0e6",color="#b5652b"];
+
+ app->lib->core; core->acc; acc->dem->dec->flt->vout; dec->aout; dem->sout; vout->app [label="vmem callbacks",style=dashed];
+}

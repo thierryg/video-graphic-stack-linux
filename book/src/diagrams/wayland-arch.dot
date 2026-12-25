@@ -1,0 +1,16 @@
+digraph g {
+  graph [fontname="DejaVu Sans", fontsize=10, nodesep=0.3, ranksep=0.42, rankdir=TB];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", margin="0.14,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  c1 [label="Wayland client\n(wl_shm)",fillcolor="#e6f4e6",color="#4a8a4a"];
+  c2 [label="GPU client\n(linux-dmabuf)",fillcolor="#e6f4e6",color="#4a8a4a"];
+  x [label="X11 client",fillcolor="#e6f4e6",color="#4a8a4a"];
+  xw [label="Xwayland",fillcolor="#eef3fb"];
+  comp [label="Compositor = display server\n+ window manager",fillcolor="#eef3fb"];
+  port [label="xdg-desktop-portal",fillcolor="#eef3fb"];
+  pw [label="PipeWire",fillcolor="#eef3fb"];
+  drm [label="DRM/KMS",fillcolor="#fff4e0",color="#b5852b"];
+  ev [label="evdev (libinput)",fillcolor="#fff4e0",color="#b5852b"];
+
+ c1->comp [label="wayland-0 socket"]; c2->comp; x->xw->comp; comp->drm [label="atomic commits"]; comp->ev [dir=back]; port->comp [label="ScreenCast"]; comp->pw [label="frames"]; c2->drm [style=dashed,label="render node"];
+}

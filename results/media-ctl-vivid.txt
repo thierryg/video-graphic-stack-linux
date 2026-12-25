@@ -1,0 +1,52 @@
+Media controller API version 6.12.122
+
+Media device information
+------------------------
+driver          vivid
+model           vivid
+serial          
+bus info        platform:vivid-000
+hw revision     0x0
+driver version  6.12.122
+
+Device topology
+- entity 1: vivid-000-vid-cap (1 pad, 0 link)
+            type Node subtype V4L flags 0
+            device node name /dev/video0
+	pad0: SINK
+
+- entity 5: vivid-000-vid-out (1 pad, 0 link)
+            type Node subtype V4L flags 0
+            device node name /dev/video1
+	pad0: SOURCE
+
+- entity 9: vivid-000-vbi-cap (1 pad, 0 link)
+            type Node subtype Unknown flags 0
+            device node name /dev/vbi0
+	pad0: SINK
+
+- entity 13: vivid-000-vbi-out (1 pad, 0 link)
+             type Node subtype Unknown flags 0
+             device node name /dev/vbi1
+	pad0: SOURCE
+
+- entity 17: vivid-000-sdr-cap (1 pad, 0 link)
+             type Node subtype Unknown flags 0
+             device node name /dev/swradio0
+	pad0: SINK
+
+- entity 23: vivid-000-meta-cap (1 pad, 0 link)
+             type Node subtype V4L flags 0
+             device node name /dev/video2
+	pad0: SINK
+
+- entity 27: vivid-000-meta-out (1 pad, 0 link)
+             type Node subtype V4L flags 0
+             device node name /dev/video3
+	pad0: SOURCE
+
+- entity 31: vivid-000-touch-cap (1 pad, 0 link)
+             type Node subtype V4L flags 0
+             device node name /dev/v4l-touch0
+	pad0: SINK
+

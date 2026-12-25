@@ -1,0 +1,79 @@
+/* dsi-panel.dts - a DSI panel on an imaginary board: the complete graph.
+ *   dtc -I dts -O dtb -o /dev/null dsi-panel.dts
+ * Take the node of the DSI host and of its PHY from the .dtsi of your SoC.
+ */
+/dts-v1/;
+
+/ {
+	#address-cells = <1>;
+	#size-cells = <1>;
+	compatible = "example,board";
+	model = "Example board with a DSI panel";
+
+	backlight: backlight {
+		compatible = "pwm-backlight";
+		pwms = <&pwm0 0 50000 0>;			/* period 50 us = 20 kHz: not audible */
+		brightness-levels = <0 4 8 16 32 64 128 255>;
+		default-brightness-level = <6>;
+		power-supply = <&vcc_5v>;
+	};
+	vcc_5v: regulator-5v {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc_5v";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+	};
+	vcc_lcd: regulator-lcd {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc_lcd";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		gpio = <&gpio0 4 0>;
+		enable-active-high;
+	};
+	gpio0: gpio@10000 {
+		compatible = "example,gpio";
+		reg = <0x10000 0x1000>;
+		gpio-controller;
+		#gpio-cells = <2>;
+	};
+	pwm0: pwm@11000 {
+		compatible = "example,pwm";
+		reg = <0x11000 0x1000>;
+		#pwm-cells = <3>;
+	};
+	dsi0: dsi@20000 {
+		compatible = "example,dsi-host";
+		reg = <0x20000 0x1000>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		panel@0 {
+			compatible = "example,panel-800x1280";	/* matched by panel_min.c */
+			reg = <0>;				/* DSI virtual channel */
+			power-supply = <&vcc_lcd>;
+			reset-gpios = <&gpio0 5 1>;		/* active low */
+			backlight = <&backlight>;
+			rotation = <90>;
+
+			port {
+				panel_in: endpoint {
+					remote-endpoint = <&dsi_out>;
+				};
+			};
+		};
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@1 {
+				reg = <1>;
+
+				dsi_out: endpoint {
+					remote-endpoint = <&panel_in>;
+					data-lanes = <0 1 2 3>;
+				};
+			};
+		};
+	};
+};

@@ -1,0 +1,19 @@
+# Third-party source material: used as input, never redistributed from here
+book/other/
+
+# Build products
+build/
+__pycache__/
+node_modules/
+examples/*/bin/
+examples/rust/target/
+*.o
+*.ko
+examples/kernel/*.mod
+*.mod.c
+.*.cmd
+Module.symvers
+modules.order
+examples/kernel/usbcam-gadget
+examples/gpu/bin/
+examples/nodejs/native/ioctl.node

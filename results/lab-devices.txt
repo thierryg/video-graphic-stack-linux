@@ -1,0 +1,12 @@
+vivid (platform:vivid-000):
+	/dev/video0
+	/dev/video1
+	/dev/video2
+	/dev/video3
+	/dev/radio0
+	/dev/radio1
+	/dev/vbi0
+	/dev/vbi1
+	/dev/swradio0
+	/dev/v4l-touch0
+	/dev/media0

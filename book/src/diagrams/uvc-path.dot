@@ -1,0 +1,16 @@
+digraph g {
+  graph [fontname="DejaVu Sans", fontsize=10, nodesep=0.3, ranksep=0.42, rankdir=TB];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", margin="0.14,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  cam [label="Camera firmware:\nsensor, ISP, MJPEG encoder",fillcolor="#fdf0e6",color="#b5652b"];
+  ep [label="Streaming endpoint\n(isochronous or bulk)",fillcolor="#fdf0e6",color="#b5652b"];
+  hcd [label="xhci-hcd: transfer rings",fillcolor="#fff4e0",color="#b5852b"];
+  urb [label="uvc_video_complete()\nURB completion",fillcolor="#fff4e0",color="#b5852b"];
+  dec [label="uvc_video_decode_isoc/bulk()\npayload header: FID, EOF, PTS, SCR",fillcolor="#fff4e0",color="#b5852b"];
+  work [label="uvc_video_copy_data_work()\nasync copy workqueue",fillcolor="#fff4e0",color="#b5852b"];
+  vb2 [label="videobuf2 queue\n/dev/videoN",fillcolor="#fff4e0",color="#b5852b"];
+  meta [label="metadata queue (UVCH)\n/dev/videoN+1",fillcolor="#fff4e0",color="#b5852b"];
+  app [label="Application: VIDIOC_DQBUF",fillcolor="#e6f4e6",color="#4a8a4a"];
+
+ cam->ep->hcd->urb->dec->work->vb2->app; dec->meta->app;
+}

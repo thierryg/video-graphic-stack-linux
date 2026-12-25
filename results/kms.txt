@@ -1,0 +1,222 @@
+$ ls -l /dev/dri
+total 0
+drwxr-xr-x 2 root root       80 Dec 25 16:32 by-path
+crw------- 1 root root 226,   0 Dec 25 16:32 card0
+crw-rw---- 1 root root 226, 128 Dec 25 16:32 renderD128
+
+$ examples/c/bin/drm-enum
+/dev/dri/card0: driver virtio_gpu 0.1.0 (virtio GPU)
+  render node: /dev/dri/renderD128
+  connector 37 Virtual-1: connected, 480x270 mm, 26 modes, encoder 38 -> CRTC 36
+      1920x1080     74.998 Hz  217.140 MHz  preferred
+      5120x2160     50.000 Hz  742.500 MHz
+      4096x2160     50.000 Hz  594.000 MHz
+      3840x2160     60.000 Hz  594.000 MHz
+      3840x2160     59.940 Hz  593.407 MHz
+      ... 21 more
+  CRTC 36 (pipe 0): 1920x1080 at +0+0, framebuffer 40
+  plane 32: primary, possible CRTC mask 0x1, formats: XR24
+  plane 33: cursor, possible CRTC mask 0x1, formats: AR24
+
+$ examples/c/bin/kms-atomic /dev/dri/card0 60
+connector 37, CRTC 36, plane 32, mode 1920x1080
+60 flips, vblank counter advanced by 0
+
+$ examples/c/bin/kms-legacy /dev/dri/card0 60
+driver virtio_gpu 0.1.0, dumb buffers: 1
+connector 37, encoder 38, crtc 36, mode 1920x1080, 217140 kHz
+60 flips, 1117.8 per second
+WAIT_VBLANK: Operation not supported
+
+$ examples/cpp/bin/drm-outputs
+/dev/dri/card0 Virtual-1: connected
+    5120x2160  64:27  (2.370)
+    4096x2160 256:135 (1.896)
+    3840x2160  16:9   (1.778)
+    2560x1080  64:27  (2.370)
+    2048x1152  16:9   (1.778)
+    1920x1440   4:3   (1.333)
+    1920x1200   8:5   (1.600)
+    1920x1080  16:9   (1.778)
+    1856x1392   4:3   (1.333)
+    1792x1344   4:3   (1.333)
+    1680x1050   8:5   (1.600)
+
+$ python3 examples/python/hwinventory.py
+== system
+  os: Debian GNU/Linux 13 (trixie)
+  kernel: 6.12.122+deb13-amd64
+  arch: x86_64
+  session: None
+  desktop: None
+== gpus
+  0000:00:0a.0: id=1af4:1050, class=display controller, driver=virtio-pci, boot_vga=False, pcie= x, power=active, nodes=['card0', 'controlD64', 'renderD128']
+== outputs
+  card0: connector=Virtual-1, type=Virtual, status=connected, enabled=enabled, dpms=On, modes=26, monitor={'vendor': 'RHT', 'product': '0x1234', 'year': 2014, 'edid': '1.4', 'digital': True, 'size_cm': [48, 27], 'extensions': 1, 'name': 'QEMU Monitor', 'native': '1920x1080'}
+== cameras
+== framebuffers
+  fb0: name=virtio_gpudrmfb, size=1920,1080
+== backlights
+== modules
+  drm drm_kms_helper drm_shmem_helper virtio_gpu
+
+$ modetest -M virtio_gpu -c
+opened device `virtio GPU` on driver `virtio_gpu` (version 0.1.0 at 0)
+Connectors:
+id	encoder	status		name		size (mm)	modes	encoders
+37	38	connected	Virtual-1      	480x270		26	38
+  modes:
+	index name refresh (Hz) hdisp hss hse htot vdisp vss vse vtot
+  #0 1920x1080 75.00 1920 2400 2457 2592 1080 1085 1090 1117 217140 flags: nhsync, nvsync; type: preferred, driver
+  #1 5120x2160 50.00 5120 6216 6304 6600 2160 2168 2178 2250 742500 flags: phsync, pvsync; type: driver
+  #2 4096x2160 50.00 4096 5064 5152 5280 2160 2168 2178 2250 594000 flags: phsync, pvsync; type: driver
+  #3 3840x2160 60.00 3840 4016 4104 4400 2160 2168 2178 2250 594000 flags: phsync, pvsync; type: driver
+  #4 3840x2160 59.94 3840 4016 4104 4400 2160 2168 2178 2250 593407 flags: phsync, pvsync; type: driver
+  #5 3840x2160 50.00 3840 4896 4984 5280 2160 2168 2178 2250 594000 flags: phsync, pvsync; type: driver
+  #6 1920x1440 60.00 1920 2048 2256 2600 1440 1441 1444 1500 234000 flags: nhsync, pvsync; type: driver
+  #7 2560x1080 50.00 2560 3108 3152 3300 1080 1084 1089 1125 185625 flags: phsync, pvsync; type: driver
+  #8 1856x1392 60.00 1856 1952 2176 2528 1392 1393 1396 1439 218250 flags: nhsync, pvsync; type: driver
+  #9 1792x1344 60.00 1792 1920 2120 2448 1344 1345 1348 1394 204750 flags: nhsync, pvsync; type: driver
+  #10 2048x1152 60.00 2048 2074 2154 2250 1152 1153 1156 1200 162000 flags: phsync, pvsync; type: driver
+  #11 1920x1200 59.88 1920 2056 2256 2592 1200 1203 1209 1245 193250 flags: nhsync, pvsync; type: driver
+  #12 1920x1080 60.00 1920 2008 2052 2200 1080 1084 1089 1125 148500 flags: nhsync, nvsync; type: driver
+  #13 1920x1080 50.00 1920 2448 2492 2640 1080 1084 1089 1125 148500 flags: phsync, pvsync; type: driver
+  #14 1600x1200 60.00 1600 1664 1856 2160 1200 1201 1204 1250 162000 flags: phsync, pvsync; type: driver
+  #15 1680x1050 59.95 1680 1784 1960 2240 1050 1053 1059 1089 146250 flags: nhsync, pvsync; type: driver
+  #16 1400x1050 59.98 1400 1488 1632 1864 1050 1053 1057 1089 121750 flags: nhsync, pvsync; type: driver
+  #17 1280x1024 60.02 1280 1328 1440 1688 1024 1025 1028 1066 108000 flags: phsync, pvsync; type: driver
+  #18 1440x900 59.89 1440 1520 1672 1904 900 903 909 934 106500 flags: nhsync, pvsync; type: driver
+  #19 1280x960 60.00 1280 1376 1488 1800 960 961 964 1000 108000 flags: phsync, pvsync; type: driver
+  #20 1360x768 60.02 1360 1424 1536 1792 768 771 777 795 85500 flags: phsync, pvsync; type: driver
+  #21 1280x768 59.87 1280 1344 1472 1664 768 771 778 798 79500 flags: nhsync, pvsync; type: driver
+  #22 1024x768 60.00 1024 1048 1184 1344 768 771 777 806 65000 flags: nhsync, nvsync; type: driver
+  #23 800x600 60.32 800 840 968 1056 600 601 605 628 40000 flags: phsync, pvsync; type: driver
+  #24 640x480 60.00 640 656 752 800 480 490 492 525 25200 flags: nhsync, nvsync; type: driver
+  #25 640x480 59.94 640 656 752 800 480 490 492 525 25175 flags: nhsync, nvsync; type: driver
+  props:
+	2 DPMS:
+		flags: enum
+		enums: On=0 Standby=1 Suspend=2 Off=3
+		value: 0
+	5 link-status:
+		flags: enum
+		enums: Good=0 Bad=1
+		value: 0
+	6 non-desktop:
+		flags: immutable range
+		values: 0 1
+		value: 0
+	4 TILE:
+		flags: immutable blob
+		blobs:
+
+		value:
+	1 EDID:
+		flags: immutable blob
+		blobs:
+
+		value:
+			00ffffffffffff004914341200000000
+			2a180104a5301b7806ee91a3544c9926
+			0f5054210800e1c0d1c0d100a940b300
+			950081808140d25480a072382540e039
+			5540e71211000018000000f7000a0040
+
+$ drm_info
+Node: /dev/dri/card0
+├───Driver: virtio_gpu (virtio GPU) version 0.1.0 (0)
+│   ├───DRM_CLIENT_CAP_STEREO_3D supported
+│   ├───DRM_CLIENT_CAP_UNIVERSAL_PLANES supported
+│   ├───DRM_CLIENT_CAP_ATOMIC supported
+│   ├───DRM_CLIENT_CAP_ASPECT_RATIO supported
+│   ├───DRM_CLIENT_CAP_WRITEBACK_CONNECTORS supported
+│   ├───DRM_CAP_DUMB_BUFFER = 1
+│   ├───DRM_CAP_VBLANK_HIGH_CRTC = 1
+│   ├───DRM_CAP_DUMB_PREFERRED_DEPTH = 0
+│   ├───DRM_CAP_DUMB_PREFER_SHADOW = 0
+│   ├───DRM_CAP_PRIME = 3
+│   ├───DRM_CAP_TIMESTAMP_MONOTONIC = 1
+│   ├───DRM_CAP_ASYNC_PAGE_FLIP = 0
+│   ├───DRM_CAP_CURSOR_WIDTH = 64
+│   ├───DRM_CAP_CURSOR_HEIGHT = 64
+│   ├───DRM_CAP_ADDFB2_MODIFIERS = 0
+│   ├───DRM_CAP_PAGE_FLIP_TARGET = 0
+│   ├───DRM_CAP_CRTC_IN_VBLANK_EVENT = 1
+│   ├───DRM_CAP_SYNCOBJ = 1
+│   └───DRM_CAP_SYNCOBJ_TIMELINE = 1
+├───Device: PCI 1af4:1050 Red Hat, Inc. Virtio 1.0 GPU
+│   └───Available nodes: primary, render
+├───Framebuffer size
+│   ├───Width: [32, 8192]
+│   └───Height: [32, 8192]
+├───Connectors
+│   └───Connector 0
+│       ├───Object ID: 37
+│       ├───Type: virtual
+│       ├───Status: connected
+│       ├───Physical size: 480x270 mm
+│       ├───Subpixel: unknown
+│       ├───Encoders: {0}
+│       ├───Modes
+│       │   ├───1920x1080@75.00 preferred driver nhsync nvsync 
+│       │   ├───5120x2160@50.00 driver phsync pvsync 64:27 
+│       │   ├───4096x2160@50.00 driver phsync pvsync 256:135 
+│       │   ├───3840x2160@60.00 driver phsync pvsync 16:9 
+│       │   ├───3840x2160@59.94 driver phsync pvsync 16:9 
+│       │   ├───3840x2160@50.00 driver phsync pvsync 16:9 
+│       │   ├───1920x1440@60.00 driver nhsync pvsync 
+│       │   ├───2560x1080@50.00 driver phsync pvsync 64:27 
+│       │   ├───1856x1392@59.99 driver nhsync pvsync 
+│       │   ├───1792x1344@60.00 driver nhsync pvsync 
+│       │   ├───2048x1152@60.00 driver phsync pvsync 
+│       │   ├───1920x1200@59.88 driver nhsync pvsync 
+│       │   ├───1920x1080@60.00 driver nhsync nvsync 
+│       │   ├───1920x1080@50.00 driver phsync pvsync 16:9 
+│       │   ├───1600x1200@60.00 driver phsync pvsync 
+│       │   ├───1680x1050@59.95 driver nhsync pvsync 
+│       │   ├───1400x1050@59.98 driver nhsync pvsync 
+│       │   ├───1280x1024@60.02 driver phsync pvsync 
+│       │   ├───1440x900@59.89 driver nhsync pvsync 
+│       │   ├───1280x960@60.00 driver phsync pvsync 
+│       │   ├───1360x768@60.02 driver phsync pvsync 
+│       │   ├───1280x768@59.87 driver nhsync pvsync 
+│       │   ├───1024x768@60.00 driver nhsync nvsync 
+│       │   ├───800x600@60.32 driver phsync pvsync 
+│       │   ├───640x480@60.00 driver nhsync nvsync 4:3 
+│       │   └───640x480@59.94 driver nhsync nvsync 
+│       └───Properties
+│           ├───"DPMS": enum {On, Standby, Suspend, Off} = On
+│           ├───"link-status": enum {Good, Bad} = Good
+│           ├───"non-desktop" (immutable): range [0, 1] = 0
+│           ├───"TILE" (immutable): blob = 0
+│           ├───"CRTC_ID" (atomic): object CRTC = 36
+│           └───"EDID" (immutable): blob = 39
+├───Encoders
+│   └───Encoder 0
+│       ├───Object ID: 38
+│       ├───Type: virtual
+│       ├───CRTCS: {0}
+│       └───Clones: {0}
+├───CRTCs
+│   └───CRTC 0
+│       ├───Object ID: 36
+│       ├───Legacy info
+│       │   ├───Mode: 1920x1080@75.00 preferred driver nhsync nvsync 
+│       │   └───Gamma size: 0
+│       └───Properties
+│           ├───"ACTIVE" (atomic): range [0, 1] = 1
+│           ├───"MODE_ID" (atomic): blob = 41
+│           │   └───1920x1080@75.00 preferred driver nhsync nvsync 
+│           ├───"OUT_FENCE_PTR" (atomic): range [0, UINT64_MAX] = 0
+│           └───"VRR_ENABLED": range [0, 1] = 0
+└───Planes
+    └───Plane 0
+        ├───Object ID: 32
+        ├───CRTCs: {0}
+
+$ examples/c/bin/gbm-egl /dev/dri/card0
+EGL 1.5 (Mesa Project)
+GL renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+GL version:  OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1
+dma-buf fd 11, stride 1280, modifier 0xffffffffffffff
+

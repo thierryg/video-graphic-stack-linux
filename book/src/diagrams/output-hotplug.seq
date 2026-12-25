@@ -1,0 +1,13 @@
+title: A monitor is connected
+participant H "Monitor" ctrl
+participant D "DRM driver" kernel
+participant U "udev" host
+participant C "Compositor" app
+H --> D : HPD line goes high
+D -> D : hotplug work: detect()
+D -> H : read the EDID (DDC, I2C address 0x50)
+D --> U : uevent: HOTPLUG=1, CONNECTOR=id
+U --> C : change event of subsystem drm
+C -> D : DRM_IOCTL_MODE_GETCONNECTOR
+D --> C : status, modes, EDID property
+C -> D : atomic commit (ALLOW_MODESET)

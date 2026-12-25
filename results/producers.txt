@@ -1,0 +1,5 @@
+examples/c/bin/vcam-feed /dev/video10: 30 frames, 30.00 fps, 0 lost, 20 distinct byte values
+examples/go/bin/vcamfeed -d: 30 frames, 30.03 fps, 0 lost, 6 distinct byte values
+examples/rust/target/release/vcam-feed /dev/video10: 30 frames, 30.05 fps, 0 lost, 255 distinct byte values
+python3 examples/python/v4l2.py: 30 frames, 30.00 fps, 0 lost, 219 distinct byte values
+node examples/nodejs/vcam-feed.mjs: 30 frames, 29.99 fps, 0 lost, 6 distinct byte values

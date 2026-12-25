@@ -1,0 +1,24 @@
+title: V4L2 streaming with mmap buffers
+participant A "Application" app
+participant V "V4L2 core and vb2" kernel
+participant D "Driver" kernel
+participant H "Hardware" ctrl
+A -> V : VIDIOC_S_FMT, VIDIOC_S_PARM
+A -> V : VIDIOC_REQBUFS (count=4, MMAP)
+V -> D : queue_setup()
+A -> V : VIDIOC_QUERYBUF + mmap(), 4 times
+A -> V : VIDIOC_QBUF, 4 times
+V -> D : buf_prepare(), buf_queue()
+A -> V : VIDIOC_STREAMON
+V -> D : start_streaming()
+D -> H : start DMA
+phase : for each frame
+H --> D : interrupt: frame complete
+D --> V : vb2_buffer_done(DONE)
+V --> A : poll() returns POLLIN
+A -> V : VIDIOC_DQBUF
+A -> A : process the pixels
+A -> V : VIDIOC_QBUF
+phase : end
+A -> V : VIDIOC_STREAMOFF
+V -> D : stop_streaming(): return all buffers

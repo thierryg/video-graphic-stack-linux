@@ -1,0 +1,17 @@
+digraph lcd {
+  rankdir=TB; node [shape=box, style="rounded,filled", fillcolor="#e9f0fb", color="#4a6fa5", fontname="DejaVu Sans", fontsize=10]; edge [color="#4a6fa5", fontname="DejaVu Sans", fontsize=9];
+  app [label="Application, compositor", fillcolor="#e8f5e4", color="#5a9a4a"];
+  kms [label="DRM/KMS core"];
+  crtc [label="Display controller driver\nplane, CRTC, encoder"];
+  bridge [label="drm_bridge (optional)\nDSI to LVDS, DSI to HDMI"];
+  panel [label="drm_panel driver\npower, commands, timings"];
+  bl [label="Backlight\npwm-backlight, gpio-backlight"];
+  dt [label="Device tree\ngraph, supplies, GPIO", fillcolor="#fdf3dc", color="#c9a34a"];
+  lcd [label="LCD glass and controller", fillcolor="#fdebe0", color="#c97a4a"];
+  touch [label="Touch controller\nI2C or SPI", fillcolor="#fdebe0", color="#c97a4a"];
+  input [label="Input driver, evdev"]; li [label="libinput\ncalibration, output mapping"];
+  app -> kms -> crtc; crtc -> bridge [label="DPI, DSI"]; bridge -> panel; panel -> lcd [label="init commands"];
+  panel -> bl; bl -> lcd [label="light"]; dt -> crtc [style=dashed]; dt -> panel [style=dashed];
+  touch -> input -> li -> app [constraint=false];
+  lcd -> touch [style=invis];
+}

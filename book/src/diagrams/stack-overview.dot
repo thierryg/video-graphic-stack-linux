@@ -1,0 +1,19 @@
+digraph g {
+  graph [fontname="DejaVu Sans", fontsize=10, nodesep=0.3, ranksep=0.42, rankdir=TB];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", margin="0.14,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  app [label="Applications: browser, player, game, video call",fillcolor="#e6f4e6",color="#4a8a4a"];
+  tk [label="Toolkits: GTK, Qt, SDL",fillcolor="#e6f4e6",color="#4a8a4a"];
+  mm [label="GStreamer, FFmpeg, libVLC, PipeWire, libcamera",fillcolor="#e6f4e6",color="#4a8a4a"];
+  ds [label="Display server or compositor\nX.Org, Mutter, KWin, wlroots...",fillcolor="#eef3fb"];
+  gl [label="Mesa: OpenGL, Vulkan, EGL, GBM, VA-API",fillcolor="#eef3fb"];
+  drm [label="DRM/KMS: /dev/dri/cardN, renderDN",fillcolor="#fff4e0",color="#b5852b"];
+  v4l [label="V4L2, media controller:\n/dev/videoN, /dev/mediaN",fillcolor="#fff4e0",color="#b5852b"];
+  fb [label="fbdev, VT: /dev/fb0, /dev/ttyN",fillcolor="#fff4e0",color="#b5852b"];
+  gpu [label="GPU: render and codec engines",fillcolor="#fdf0e6",color="#b5652b"];
+  disp [label="Display controller, HDMI, DP, DSI",fillcolor="#fdf0e6",color="#b5652b"];
+  cam [label="Camera: USB (UVC) or CSI-2, ISP",fillcolor="#fdf0e6",color="#b5652b"];
+
+  app->tk; app->mm; app->gl; tk->ds [label="X11 or Wayland"]; tk->gl; mm->v4l; mm->gl; gl->drm [label="render"]; ds->gl; ds->drm [label="modeset, flips"];
+  drm->gpu; drm->disp; fb->disp; v4l->cam; v4l->drm [dir=both,style=dashed,label="dma-buf",constraint=false];
+}

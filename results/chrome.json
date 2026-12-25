@@ -1,0 +1,12 @@
+{
+  "labels": [
+    "Virtual Camera",
+    "Integrated Webcam",
+    "HD Pro Webcam C920"
+  ],
+  "opened": "Virtual Camera",
+  "width": 1280,
+  "height": 720,
+  "frameRate": 30,
+  "measuredFps": 29.7
+}

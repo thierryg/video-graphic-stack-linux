@@ -1,0 +1,10 @@
+gst test: ok
+gst raw: ok
+gst mirror: ok
+gst text: ok
+gst zoom: ok
+gst blur: ok
+gst green: ok
+gst screen: ok
+gst pip: ok
+gst mosaic: ok

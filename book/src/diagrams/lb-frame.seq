@@ -1,0 +1,15 @@
+title: v4l2loopback: one frame, zero copies in the driver with mmap
+participant P "Producer" app
+participant L "v4l2loopback" kernel
+participant C "Consumer" app
+P -> L : VIDIOC_DQBUF (OUTPUT): oldest buffer, never blocks
+P -> P : write pixels into the mapped buffer
+P -> L : VIDIOC_QBUF (OUTPUT)
+L -> L : sequence = write_position, timestamp
+L -> L : buffer_written(): bufpos2index[], write_position++
+L --> C : wake_up_all(read_event)
+C -> L : VIDIOC_DQBUF (CAPTURE)
+L -> L : late by more than the ring? jump to the newest frame
+L --> C : index of the same vmalloc buffer
+C -> C : read pixels from its own mapping
+C -> L : VIDIOC_QBUF (CAPTURE): only sets a flag

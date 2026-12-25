@@ -1,0 +1,14 @@
+title: getUserMedia with a virtual camera
+participant J "Page" app
+participant B "Browser" host
+participant L "/dev/video10" kernel
+participant P "Producer" peer
+P -> L : frames (state = capture)
+J -> B : navigator.mediaDevices.getUserMedia()
+B -> B : ask the user for permission
+B -> L : QUERYCAP, ENUM_FMT, ENUM_FRAMESIZES
+L --> B : CAPTURE, one format, one size
+B -> L : S_FMT, REQBUFS, mmap, STREAMON
+B --> J : MediaStream
+L --> B : frames, converted to I420
+B --> J : video element or WebRTC encoder

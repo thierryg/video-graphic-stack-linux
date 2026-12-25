@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1048" height="484" viewBox="0 0 1048 484" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+<title>v4l2loopback: one frame, zero copies in the driver with mmap</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3d6299"/></marker><marker id="arr-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#7d8fa8" stroke-width="1.5"/></marker></defs>
+<line x1="73.0" y1="47.0" x2="73.0" y2="437.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="391.0" y1="47.0" x2="391.0" y2="437.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="746.8" y1="47.0" x2="746.8" y2="437.0" stroke="#9fb3d1" stroke-width="1" stroke-dasharray="4,4"/>
+<line x1="73.0" y1="91.0" x2="388.0" y2="91.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="232.0" y="86.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">VIDIOC_DQBUF (OUTPUT): oldest buffer, never blocks</text>
+<path d="M73.0,109.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="107.0" y="118.0" font-size="10.5" fill="#1d1d1f">write pixels into the mapped buffer</text>
+<line x1="73.0" y1="157.0" x2="388.0" y2="157.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="232.0" y="152.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">VIDIOC_QBUF (OUTPUT)</text>
+<path d="M391.0,175.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="425.0" y="184.0" font-size="10.5" fill="#1d1d1f">sequence = write_position, timestamp</text>
+<path d="M391.0,211.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="425.0" y="220.0" font-size="10.5" fill="#1d1d1f">buffer_written(): bufpos2index[], write_position++</text>
+<line x1="391.0" y1="259.0" x2="743.8" y2="259.0" stroke="#7d8fa8" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arr-d)"/>
+<text x="568.9" y="254.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">wake_up_all(read_event)</text>
+<line x1="746.8" y1="289.0" x2="394.0" y2="289.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="568.9" y="284.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">VIDIOC_DQBUF (CAPTURE)</text>
+<path d="M391.0,307.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="425.0" y="316.0" font-size="10.5" fill="#1d1d1f">late by more than the ring? jump to the newest frame</text>
+<line x1="391.0" y1="355.0" x2="743.8" y2="355.0" stroke="#7d8fa8" stroke-width="1.3" stroke-dasharray="5,3" marker-end="url(#arr-d)"/>
+<text x="568.9" y="350.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">index of the same vmalloc buffer</text>
+<path d="M746.8,373.0 h28 v12 h-26" fill="none" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="780.8" y="382.0" font-size="10.5" fill="#1d1d1f">read pixels from its own mapping</text>
+<line x1="746.8" y1="421.0" x2="394.0" y2="421.0" stroke="#3d6299" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="568.9" y="416.0" text-anchor="middle" font-size="10.5" fill="#1d1d1f">VIDIOC_QBUF (CAPTURE): only sets a flag</text>
+<rect x="18.0" y="18" width="110.0" height="29" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="73.0" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Producer</text>
+<rect x="336.0" y="18" width="110.0" height="29" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="391.0" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">v4l2loopback</text>
+<rect x="691.8" y="18" width="110.0" height="29" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="746.8" y="36.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Consumer</text>
+<rect x="18.0" y="437" width="110.0" height="29" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="73.0" y="455.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Producer</text>
+<rect x="336.0" y="437" width="110.0" height="29" rx="7" fill="#fff4e0" stroke="#b5852b" stroke-width="1.2"/>
+<text x="391.0" y="455.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">v4l2loopback</text>
+<rect x="691.8" y="437" width="110.0" height="29" rx="7" fill="#e6f4e6" stroke="#4a8a4a" stroke-width="1.2"/>
+<text x="746.8" y="455.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d2b40">Consumer</text>
+</svg>

@@ -1,0 +1,27 @@
+title: usbcam_min from plug to unplug
+participant U "Application" app
+participant V "V4L2 and vb2" kernel
+participant D "usbcam_min" kernel
+participant C "USB core" kernel
+participant W "Webcam" ctrl
+W --> C : connect, enumeration (descriptors)
+C -> D : probe(): the VID:PID matches id_table
+D -> V : video_register_device()
+V --> U : udev event, /dev/video0
+U -> V : VIDIOC_STREAMON
+V -> D : start_streaming()
+D -> C : usb_submit_urb(), 4 URBs
+D -> W : vendor request STREAM=1
+phase : frame of 10 transfers
+W --> C : bulk IN data
+C --> D : usbcam_complete() in atomic context
+D -> D : check the header, memcpy to the buffer
+D -> C : usb_submit_urb(GFP_ATOMIC)
+D --> V : EOF: vb2_buffer_done()
+V --> U : VIDIOC_DQBUF
+phase : cable removed
+C --> D : URB status -ESHUTDOWN or -EPROTO
+C -> D : disconnect()
+D -> V : vb2_video_unregister_device()
+V --> U : VIDIOC_DQBUF fails with ENODEV
+U -> V : close(): last reference, usbcam_release()

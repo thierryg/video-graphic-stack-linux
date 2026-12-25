@@ -1,0 +1,184 @@
+# Entry | regular expression (optional). "Parent! child" makes a sub-entry.
+alpha blending | [Aa]lpha blending|premultiplied
+aliasing
+Android
+aspect ratio | [Aa]spect ratios?
+atomic commit | [Aa]tomic commits?
+APV
+AV1
+AV2
+Bayer
+bitrate | [Bb]itrates?
+Bootlin
+bridge | drm_bridge|[Bb]ridge drivers?
+CEC
+chroma subsampling | [Cc]hroma s(ubs)?ampling
+Chrome, Chromium | Chrome|Chromium
+Cinnamon
+color range | [Ll]imited range
+compositor | [Cc]ompositors?
+connector | [Cc]onnectors?
+control! V4L2 | v4l2_ctrl_handler|Controls
+COSMIC
+CRTC
+CSI-2 | CSI-2
+damage | [Dd]amage
+DDC
+DirectFB
+display manager | [Dd]isplay managers?
+DisplayPort
+DKMS
+dithering | [Dd]ithering
+dma-buf | dma-bufs?
+DRI3
+DRM master
+dumb buffer | [Dd]umb buffers?
+dummy_hcd
+DVI | DVI(-[ADI])?
+EDID | EDIDs?
+EGL
+exclusive_caps
+explicit synchronization | [Ee]xplicit sync(hronization)?
+fbdev
+fence | [Ff]ences?
+FFmpeg
+FFV1
+Firefox
+FourCC
+frame rate | [Ff]rame rates?
+framebuffer | [Ff]ramebuffers?
+FunctionFS
+GBM
+GEM
+getUserMedia
+glamor
+GNOME
+green screen | [Gg]reen screen
+GStreamer
+GTK
+H.264
+H.265 / HEVC | HEVC|H\.265
+HDCP
+HDMI
+HDR | HDR(10)?
+hotplug | [Hh]otplug
+IGT
+interlaced video | [Ii]nterlaced
+ISP
+KDE Plasma | KDE Plasma|Plasma
+keep_format
+KMS
+KWin
+libcamera
+libdrm
+libinput
+libVLC
+llvmpipe
+logind | logind|systemd-logind
+loopctl
+LVDS
+LXDE
+LXQt
+MATE
+max_buffers
+media controller | [Mm]edia controller
+Mesa
+MIPI DSI | DSI
+MJPEG | MJPEG|Motion-JPEG|MJPG
+modifier | [Mm]odifiers?
+Mutter
+nouveau
+NV12
+NVIDIA
+OBS Studio | OBS( Studio)?
+OLED
+OpenGL
+page flip | [Pp]age flips?
+PipeWire
+plane | drm_plane|[Hh]ardware planes?|overlay plane
+portal | [Pp]ortals?|xdg-desktop-portal
+Present extension | Present
+PRIME
+ProRes
+Qt
+quirk | [Qq]uirks?
+RandR, xrandr | RANDR|XRandR|xrandr
+render node | [Rr]ender nodes?
+resolution | [Rr]esolutions?
+RTP
+RTSP
+sampling frequency | [Ss]ampling frequency
+scaling | [Ss]caling
+SDI
+SDL
+sequence number | sequence
+shadow plane | [Ss]hadow planes?
+stride | [Ss]trides?
+sustain_framerate
+Sway
+sysfs
+tearing | [Tt]earing
+timeout image | [Tt]imeout image
+tokens | [Tt]okens?
+toolkit | [Tt]oolkits?
+underrun | underrun
+URB | URBs?
+UVC | UVC|USB Video Class
+uvcvideo
+V4L2
+v4l2-compliance
+v4l2-ctl
+v4l2loopback
+v4l2loopback-ctl
+VA-API
+vblank
+vcam_min
+vdisp_min
+usbcam_min
+VGA
+videobuf2 | videobuf2|vb2
+vivid
+vkms
+VP8
+VP9
+VRR
+Vulkan
+Wayland
+WebRTC
+Weston
+window manager | [Ww]indow managers?
+WirePlumber
+wlroots
+X.Org server | X\.Org( server)?|Xorg
+X11
+Xfce
+Xwayland
+Y′CbCr, YUV | Y′CbCr|YUV
+YUYV
+3A
+backlight | [Bb]acklight
+CUDA
+device tree | [Dd]evice trees?
+demosaicing | [Dd]emosaicing
+DBI
+exposure | [Ee]xposure
+frequency domain
+GLSL
+HIP
+LCD
+MSAA
+NIR
+OpenCL
+panel | drm_panel|panel-mipi-dbi|panel-simple
+PTX
+ROCm
+rolling shutter | [Rr]olling shutter
+Rusticl
+shader | [Ss]haders?
+SPI
+SPIR-V
+SYCL
+touch | [Tt]ouch(screen)?
+WebGL
+WebGPU
+white balance | [Ww]hite balance

@@ -1,0 +1,18 @@
+title: libVLC rendering to memory
+participant A "Application thread" app
+participant P "libVLC threads" host
+participant C "Your callbacks" peer
+A -> P : libvlc_new(), media, media_player
+A -> P : libvlc_video_set_format("YUY2", w, h, pitch)
+A -> P : libvlc_video_set_callbacks(lock, unlock, display)
+A -> P : libvlc_media_player_play()
+P --> A : events: Opening, Playing, Vout
+phase : for each picture
+P -> C : lock(): where do I write?
+P -> P : convert and scale into your buffer
+P -> C : unlock()
+P -> P : wait for the presentation time
+P -> C : display(): use the picture now
+phase : end
+P --> A : event EndReached
+A -> P : libvlc_media_player_stop() (never from a callback)

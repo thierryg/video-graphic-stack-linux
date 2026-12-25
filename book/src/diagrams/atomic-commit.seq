@@ -1,0 +1,16 @@
+title: Atomic commit with explicit fences
+participant C "Compositor" app
+participant K "DRM core" kernel
+participant D "Driver" kernel
+participant H "Display hardware" ctrl
+C -> K : DRM_IOCTL_MODE_ATOMIC (TEST_ONLY)
+K -> D : atomic_check()
+D --> C : 0 or -EINVAL: try another plane layout
+C -> K : DRM_IOCTL_MODE_ATOMIC (NONBLOCK, PAGE_FLIP_EVENT)
+K -> K : swap states, queue the commit work
+K --> C : 0
+D -> D : wait for IN_FENCE_FD (rendering finished)
+D -> H : program plane registers (atomic_flush)
+H --> D : vblank interrupt: new buffer latched
+D --> C : DRM_EVENT_FLIP_COMPLETE (sequence, timestamp)
+note C : the previous buffer is free again

@@ -1,0 +1,9 @@
+# ILI9341, 240x320, SPI. Check each value against the datasheet of your module.
+command 0x01            # software reset
+delay 120
+command 0x11            # exit sleep mode
+delay 120
+command 0x3a 0x55       # 16 bits per pixel, RGB565
+command 0x36 0x48       # memory access control: orientation, BGR order
+command 0x29            # display on
+delay 20

@@ -1,0 +1,156 @@
+$ examples/c/bin/wl-shm-window 60
+global  1: wl_compositor v5
+global  2: wl_subcompositor v1
+global  3: wp_viewporter v1
+global  4: zxdg_output_manager_v1 v2
+global  5: wp_presentation v1
+global  6: wp_single_pixel_buffer_manager_v1 v1
+global  7: wp_tearing_control_manager_v1 v1
+global  8: zwp_relative_pointer_manager_v1 v1
+global  9: zwp_pointer_constraints_v1 v1
+global 10: zwp_input_timestamps_manager_v1 v1
+global 11: weston_capture_v1 v1
+global 12: wl_data_device_manager v3
+global 13: wl_shm v2
+global 14: zwp_linux_explicit_synchronization_v1 v2
+global 15: wl_output v4
+global 16: zwp_input_panel_v1 v1
+global 17: zwp_text_input_manager_v1 v1
+global 18: xdg_wm_base v5
+global 19: weston_desktop_shell v1
+output: weston headless at 0,0, 1280x720 mm
+  scale 1
+  mode 1280x720 @ 60.000 Hz (current)
+60 frames presented
+
+$ wayland-info
+interface: 'wl_compositor',                              version:  5, name:  1
+interface: 'wl_subcompositor',                           version:  1, name:  2
+interface: 'wp_viewporter',                              version:  1, name:  3
+interface: 'zxdg_output_manager_v1',                     version:  2, name:  4
+	xdg_output_v1
+		output: 15
+		name: 'headless'
+		logical_x: 0, logical_y: 0
+		logical_width: 1280, logical_height: 720
+interface: 'wp_presentation',                            version:  1, name:  5
+	presentation clock id: 4 (CLOCK_MONOTONIC_RAW)
+interface: 'wp_single_pixel_buffer_manager_v1',          version:  1, name:  6
+interface: 'wp_tearing_control_manager_v1',              version:  1, name:  7
+interface: 'zwp_relative_pointer_manager_v1',            version:  1, name:  8
+interface: 'zwp_pointer_constraints_v1',                 version:  1, name:  9
+interface: 'zwp_input_timestamps_manager_v1',            version:  1, name: 10
+interface: 'weston_capture_v1',                          version:  1, name: 11
+interface: 'wl_data_device_manager',                     version:  3, name: 12
+interface: 'wl_shm',                                     version:  2, name: 13
+	formats (fourcc):
+	         1 = 'XR24'
+	         0 = 'AR24'
+interface: 'zwp_linux_explicit_synchronization_v1',      version:  2, name: 14
+interface: 'wl_output',                                  version:  4, name: 15
+	name: headless
+	description: headless
+	x: 0, y: 0, scale: 1,
+	physical_width: 1280 mm, physical_height: 720 mm,
+	make: 'weston', model: 'headless',
+	subpixel_orientation: unknown, output_transform: normal,
+	mode:
+		width: 1280 px, height: 720 px, refresh: 60.000 Hz,
+		flags: current preferred
+interface: 'zwp_input_panel_v1',                         version:  1, name: 16
+interface: 'zwp_text_input_manager_v1',                  version:  1, name: 17
+interface: 'xdg_wm_base',                                version:  5, name: 18
+interface: 'weston_desktop_shell',                       version:  1, name: 19
+
+$ WAYLAND_DEBUG=1 wl-shm-window 1
+[1076047.154] {Default Queue}  -> wl_display#1.get_registry(new id wl_registry#2)
+[1076047.171] {Default Queue}  -> wl_display#1.sync(new id wl_callback#3)
+[1076047.275] {Default Queue}  -> wl_registry#2.bind(1, "wl_compositor", 4, new id [unknown]#4)
+[1076047.324] {Default Queue}  -> wl_registry#2.bind(13, "wl_shm", 1, new id [unknown]#5)
+[1076047.335] {Default Queue}  -> wl_registry#2.bind(15, "wl_output", 2, new id [unknown]#6)
+[1076047.349] {Default Queue}  -> wl_registry#2.bind(18, "xdg_wm_base", 1, new id [unknown]#7)
+[1076047.356] {Default Queue} wl_callback#3.done(1)
+[1076047.360] {Default Queue}  -> wl_display#1.sync(new id wl_callback#3)
+[1076047.441] {Default Queue} discarded wl_shm#5.format(0)
+[1076047.445] {Default Queue} discarded wl_shm#5.format(1)
+[1076047.471] {Default Queue} wl_callback#3.done(1)
+[1076047.512] {Default Queue}  -> wl_shm#5.create_pool(new id wl_shm_pool#3, fd 5, 1036800)
+[1076047.519] {Default Queue}  -> wl_shm_pool#3.create_buffer(new id wl_buffer#8, 0, 480, 270, 1920, 1)
+[1076047.523] {Default Queue}  -> wl_shm_pool#3.create_buffer(new id wl_buffer#9, 518400, 480, 270, 1920, 1)
+[1076047.527] {Default Queue}  -> wl_shm_pool#3.destroy()
+[1076047.532] {Default Queue}  -> wl_compositor#4.create_surface(new id wl_surface#10)
+[1076047.536] {Default Queue}  -> xdg_wm_base#7.get_xdg_surface(new id xdg_surface#11, wl_surface#10)
+[1076047.538] {Default Queue}  -> xdg_surface#11.get_toplevel(new id xdg_toplevel#12)
+[1076047.542] {Default Queue}  -> xdg_toplevel#12.set_title("Hello from Wayland")
+[1076047.544] {Default Queue}  -> xdg_toplevel#12.set_app_id("org.example.wl-shm-window")
+[1076047.547] {Default Queue}  -> wl_surface#10.commit()
+[1076047.643] {Default Queue} xdg_toplevel#12.configure(0, 0, array[0])
+[1076047.647] {Default Queue} xdg_surface#11.configure(2)
+[1076047.650] {Default Queue}  -> xdg_surface#11.ack_configure(2)
+[1076047.974] {Default Queue}  -> wl_surface#10.attach(wl_buffer#8, 0, 0)
+[1076047.981] {Default Queue}  -> wl_surface#10.damage_buffer(0, 0, 480, 270)
+[1076047.984] {Default Queue}  -> wl_surface#10.frame(new id wl_callback#3)
+[1076047.986] {Default Queue}  -> wl_surface#10.commit()
+[1076048.048] {Default Queue} discarded wl_surface#10.enter(wl_output#6)
+[1076066.749] {Default Queue} wl_callback#3.done(260787934)
+
+$ examples/c/bin/gtk4-monitors
+(gtk4-monitors:75): Gtk-WARNING **: 15:48:08.629: Unable to acquire session bus: Cannot autolaunch D-Bus without X11 $DISPLAY
+GDK backend: GdkWaylandDisplay
+headless: 1280x720+0+0 @ 60.00 Hz, scale 1, 1280 x 720 mm
+
+$ examples/cpp/bin/qt-screens
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+Platform plugin: offscreen
+: 800x800+0+0 @ 60.00 Hz, ratio 1, 100 dpi, 
+
+$ examples/c/bin/xcb-outputs
+screen 1920x1080, depth 24
+screen     connected 1920x1080+0+0 @ 0.00 Hz, 0 x 0 mm
+
+$ examples/c/bin/gtk4-monitors
+(gtk4-monitors:125): Gtk-WARNING **: 15:48:10.527: Unable to acquire session bus: Failed to execute child process ?dbus-launch? (No such file or directory)
+GDK backend: GdkX11Display
+screen: 1920x1080+0+0 @ 0.00 Hz, scale 1, 508 x 286 mm
+
+$ examples/cpp/bin/qt-screens
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+Platform plugin: xcb
+screen: 1920x1080+0+0 @ 60.00 Hz, ratio 1, 96 dpi, 
+
+$ xdpyinfo
+name of display:    :7
+version number:    11.0
+vendor string:    The X.Org Foundation
+vendor release number:    12101016
+X.Org version: 21.1.16
+maximum request size:  16777212 bytes
+motion buffer size:  256
+bitmap unit, bit order, padding:    32, LSBFirst, 32
+image byte order:    LSBFirst
+number of supported pixmap formats:    6
+supported pixmap formats:
+    depth 1, bits_per_pixel 1, scanline_pad 32
+
+$ eglinfo -B
+GBM platform:
+eglinfo: eglInitialize failed
+Wayland platform:
+EGL API version: 1.5
+EGL vendor string: Mesa Project
+EGL version string: 1.5
+EGL client APIs: OpenGL OpenGL_ES 
+OpenGL core profile vendor: Mesa
+OpenGL core profile renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+OpenGL core profile version: 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+OpenGL core profile shading language version: 4.50
+OpenGL compatibility profile vendor: Mesa
+OpenGL compatibility profile renderer: llvmpipe (LLVM 19.1.7, 256 bits)
+OpenGL compatibility profile version: 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+

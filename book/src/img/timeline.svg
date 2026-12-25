@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="496" viewBox="0 0 760 496" font-family="DejaVu Sans, Liberation Sans, sans-serif">
+<line x1="110.0" y1="20.0" x2="110.0" y2="476.0" stroke="#2f5ea8" stroke-width="3"/>
+<circle cx="110" cy="34" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2.5"/>
+<text x="92.0" y="38.0" font-size="12" text-anchor="end" fill="#2f5ea8" font-weight="bold">1984</text>
+<text x="128.0" y="38.0" font-size="12" text-anchor="start" fill="#1d2733">X Window System (MIT)</text>
+<circle cx="110" cy="58" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2.5"/>
+<text x="92.0" y="62.0" font-size="12" text-anchor="end" fill="#2f5ea8" font-weight="bold">1987</text>
+<text x="128.0" y="62.0" font-size="12" text-anchor="start" fill="#1d2733">X11, VGA</text>
+<circle cx="110" cy="82" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2.5"/>
+<text x="92.0" y="86.0" font-size="12" text-anchor="end" fill="#2f5ea8" font-weight="bold">1993</text>
+<text x="128.0" y="86.0" font-size="12" text-anchor="start" fill="#1d2733">Mesa</text>
+<circle cx="110" cy="106" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2.5"/>
+<text x="92.0" y="110.0" font-size="12" text-anchor="end" fill="#2f5ea8" font-weight="bold">1996</text>
+<text x="128.0" y="110.0" font-size="12" text-anchor="start" fill="#1d2733">GTK, Qt/KDE; Xfce</text>
+<circle cx="110" cy="130" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2.5"/>
+<text x="92.0" y="134.0" font-size="12" text-anchor="end" fill="#2f5ea8" font-weight="bold">1998</text>
+<text x="128.0" y="134.0" font-size="12" text-anchor="start" fill="#1d2733">DRM/DRI work starts</text>
+<circle cx="110" cy="154" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2.5"/>
+<text x="92.0" y="158.0" font-size="12" text-anchor="end" fill="#2f5ea8" font-weight="bold">1999</text>
+<text x="128.0" y="158.0" font-size="12" text-anchor="start" fill="#1d2733">fbdev in 2.2; V4L; GNOME 1</text>
+<circle cx="110" cy="178" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2.5"/>
+<text x="92.0" y="182.0" font-size="12" text-anchor="end" fill="#2f5ea8" font-weight="bold">2002</text>
+<text x="128.0" y="182.0" font-size="12" text-anchor="start" fill="#1d2733">V4L2 in 2.5; HDMI 1.0</text>
+<circle cx="110" cy="202" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2.5"/>
+<text x="92.0" y="206.0" font-size="12" text-anchor="end" fill="#2f5ea8" font-weight="bold">2004</text>
+<text x="128.0" y="206.0" font-size="12" text-anchor="start" fill="#1d2733">X.Org fork of XFree86</text>
+<circle cx="110" cy="226" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2.5"/>
+<text x="92.0" y="230.0" font-size="12" text-anchor="end" fill="#2f5ea8" font-weight="bold">2006</text>
+<text x="128.0" y="230.0" font-size="12" text-anchor="start" fill="#1d2733">uvcvideo project; DisplayPort</text>
+<circle cx="110" cy="250" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2.5"/>
+<text x="92.0" y="254.0" font-size="12" text-anchor="end" fill="#2f5ea8" font-weight="bold">2008</text>
+<text x="128.0" y="254.0" font-size="12" text-anchor="start" fill="#1d2733">Wayland started; GEM</text>
+<circle cx="110" cy="274" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2.5"/>
+<text x="92.0" y="278.0" font-size="12" text-anchor="end" fill="#2f5ea8" font-weight="bold">2009</text>
+<text x="128.0" y="278.0" font-size="12" text-anchor="start" fill="#1d2733">Kernel mode setting (2.6.29)</text>
+<circle cx="110" cy="298" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2.5"/>
+<text x="92.0" y="302.0" font-size="12" text-anchor="end" fill="#2f5ea8" font-weight="bold">2012</text>
+<text x="128.0" y="302.0" font-size="12" text-anchor="start" fill="#1d2733">Wayland 1.0; dma-buf (3.3)</text>
+<circle cx="110" cy="322" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2.5"/>
+<text x="92.0" y="326.0" font-size="12" text-anchor="end" fill="#2f5ea8" font-weight="bold">2015</text>
+<text x="128.0" y="326.0" font-size="12" text-anchor="start" fill="#1d2733">Atomic KMS (4.2)</text>
+<circle cx="110" cy="346" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2.5"/>
+<text x="92.0" y="350.0" font-size="12" text-anchor="end" fill="#2f5ea8" font-weight="bold">2016</text>
+<text x="128.0" y="350.0" font-size="12" text-anchor="start" fill="#1d2733">Vulkan 1.0</text>
+<circle cx="110" cy="370" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2.5"/>
+<text x="92.0" y="374.0" font-size="12" text-anchor="end" fill="#2f5ea8" font-weight="bold">2018</text>
+<text x="128.0" y="374.0" font-size="12" text-anchor="start" fill="#1d2733">libcamera started</text>
+<circle cx="110" cy="394" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2.5"/>
+<text x="92.0" y="398.0" font-size="12" text-anchor="end" fill="#2f5ea8" font-weight="bold">2021</text>
+<text x="128.0" y="398.0" font-size="12" text-anchor="start" fill="#1d2733">PipeWire default in Fedora 34</text>
+<circle cx="110" cy="418" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2.5"/>
+<text x="92.0" y="422.0" font-size="12" text-anchor="end" fill="#2f5ea8" font-weight="bold">2022</text>
+<text x="128.0" y="422.0" font-size="12" text-anchor="start" fill="#1d2733">Nvidia open kernel modules</text>
+<circle cx="110" cy="442" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2.5"/>
+<text x="92.0" y="446.0" font-size="12" text-anchor="end" fill="#2f5ea8" font-weight="bold">2024</text>
+<text x="128.0" y="446.0" font-size="12" text-anchor="start" fill="#1d2733">Explicit sync; COSMIC alpha</text>
+<circle cx="110" cy="466" r="5" fill="#fff" stroke="#2f5ea8" stroke-width="2.5"/>
+<text x="92.0" y="470.0" font-size="12" text-anchor="end" fill="#2f5ea8" font-weight="bold">2026</text>
+<text x="128.0" y="470.0" font-size="12" text-anchor="start" fill="#1d2733">GNOME 50, Plasma 6.8: no X11 session; X.Org 26.1</text>
+</svg>

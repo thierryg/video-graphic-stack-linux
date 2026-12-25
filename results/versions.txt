@@ -1,0 +1,8 @@
+gcc 14.2.0, rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball), go1.24.4, node v20.19.2, Python 3.13.5
+libdrm 2.4.124
+wayland-client 1.23.1
+xcb 1.17.0
+gbm 25.0.7-2+deb13u1
+egl 1.5
+gtk4 4.18.6
+Qt6Widgets 6.8.2

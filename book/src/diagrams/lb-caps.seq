@@ -1,0 +1,16 @@
+title: exclusive_caps=1: what an application sees
+participant P "Producer" app
+participant L "v4l2loopback" kernel
+participant B "Browser" peer
+B -> L : VIDIOC_QUERYCAP
+L --> B : VIDEO_OUTPUT: not a camera, skipped
+P -> L : S_FMT (OUTPUT): format token taken
+P -> L : STREAMON or first write(): stream token taken
+note L : sysfs state = capture
+B -> L : VIDIOC_QUERYCAP
+L --> B : VIDEO_CAPTURE: listed as a camera
+B -> L : S_FMT, REQBUFS, STREAMON (CAPTURE)
+P -> L : close()
+L -> L : tokens released, sysfs state = output
+B -> L : VIDIOC_QUERYCAP
+L --> B : VIDEO_OUTPUT: the camera disappears

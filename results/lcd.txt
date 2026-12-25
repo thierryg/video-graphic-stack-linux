@@ -1,0 +1,42 @@
+$ make panel_min.ko
+Minimal MIPI DSI panel driver
+of:N*T*Cexample,panel-800x1280C*
+of:N*T*Cexample,panel-800x1280
+spi-lcd-overlay.dts: ok, 2018 bytes
+dsi-panel.dts: ok, 1601 bytes
+ 4d 49 50 49 20 44 42 49 00 00 00 00 00 00 00 01
+ 01 00 00 01 78 11 00 00 01 78 3a 01 55 36 01 48
+ 29 00 00 01 14
+$ mipi_dbi_firmware.py --dump panel.bin
+command 0x01
+delay 120
+command 0x11
+delay 120
+command 0x3a 0x55
+command 0x36 0x48
+command 0x29
+delay 20
+
+$ panel_timing.py 800 40 20 20 1280 30 4 10 60 24 4
+total 880 x 1324, pixel clock 69.907 MHz, line 12.59 us, vertical blanking 0.55 ms
+DPI:  24 data wires at 69.907 MHz
+LVDS: 4 data pairs at 489 Mbit/s each (7 bits per clock)
+DSI:  4 lanes at 419 Mbit/s each before protocol overhead, HS clock 210 MHz (DDR); add about 10 %
+scanout memory bandwidth: 246 MB/s in XRGB8888
+
+Modeline "800x1280_60" 69.907  800 840 860 880  1280 1310 1314 1324 
+
+panel-timing {
+	clock-frequency = <69907200>;
+	hactive = <800>;
+	hfront-porch = <40>;
+	hsync-len = <20>;
+	hback-porch = <20>;
+	vactive = <1280>;
+	vfront-porch = <30>;
+	vsync-len = <4>;
+	vback-porch = <10>;
+};
+
+$ panel_timing.py --spi 240 320 32
+240x320, 16 bits: 150 KiB per frame, 38.4 ms at 32 MHz, at most 26.0 full frames per second

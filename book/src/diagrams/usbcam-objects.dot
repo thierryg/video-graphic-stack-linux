@@ -1,0 +1,14 @@
+digraph g {
+  graph [fontname="DejaVu Sans", fontsize=10, nodesep=0.3, ranksep=0.42, rankdir=TB];
+  node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", margin="0.14,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  node [shape=record, style=filled];
+  d [label="{usb_driver usbcam_driver|id_table\lprobe(), disconnect()\l}"];
+  c [label="{struct usbcam|udev, intf, pipe\lurbs[4]\lbufs (list), cur, fill\llock (mutex), qlock (spinlock)\l}"];
+  u [label="{struct urb|transfer_buffer (16 KiB)\lcomplete = usbcam_complete\l}"];
+  v [label="{v4l2_device + video_device|/dev/video0\lioctl_ops\l}"];
+  q [label="{vb2_queue|start_streaming()\lstop_streaming()\l}"];
+  h [label="{v4l2_ctrl_handler|brightness\l}"];
+
+  d->c [label="probe() creates"]; c->u [dir=back,arrowtail=diamond,label="4"]; c->v [dir=back,arrowtail=diamond]; c->q [dir=back,arrowtail=diamond]; c->h [dir=back,arrowtail=diamond];
+}

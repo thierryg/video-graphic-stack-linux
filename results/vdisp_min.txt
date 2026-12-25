@@ -1,0 +1,36 @@
+
+$ drm-enum
+/dev/dri/card0: driver vdisp_min 1.0.0 (Minimal virtual display)
+  connector 36 USB-1: unknown, 0x0 mm, 0 modes
+  CRTC 34 (pipe 0): off
+  plane 32: primary, possible CRTC mask 0x1, formats: XR24
+
+$ modetest -M vdisp_min -c | head
+opened device `Minimal virtual display` on driver `vdisp_min` (version 1.0.0 at 0)
+Connectors:
+id	encoder	status		name		size (mm)	modes	encoders
+36	0	connected	USB-1          	154x86		1	35
+  modes:
+	index name refresh (Hz) hdisp hss hse htot vdisp vss vse vtot
+  #0 800x480 60.00 800 800 800 800 480 480 480 480 23040 flags: ; type: preferred, driver
+  props:
+
+$ kms-atomic /dev/dri/card0 120
+connector 36, CRTC 34, plane 32, mode 800x480
+120 flips, vblank counter advanced by 0
+50 frames per second; driver counter: 121
+
+$ head -c 16 /dev/vdisp0; last line
+ 78 00 00 00 78 00 00 00 78 00 00 00 78 00 00 00
+ 78 fe fe 00 78 fe fe 00
+
+$ hotplug: echo 0 > plugged
+connected
+disconnected
+connected
+
+$ weston on the new screen
+ Output 'UNNAMED-1' using color profile: stock sRGB color profile
+               800x480@60.0, preferred, current, 23.0 MHz
+ Output 'UNNAMED-1' enabled with head(s) UNNAMED-1
+rmmod vdisp_min: ok

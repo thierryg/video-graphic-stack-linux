@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Camera test</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
+  video { width: 100%; background: #222; }
+  pre { background: #f3f5f8; padding: 1rem; overflow: auto; }
+</style>
+<h1>Camera test</h1>
+<p>
+  <label>Camera <select id="cam"></select></label>
+  <label>Size <select id="size"><option>640x480<option selected>1280x720<option>1920x1080</select></label>
+  <button id="open">Open</button> <button id="close">Close</button>
+</p>
+<video id="v" autoplay muted playsinline></video>
+<pre id="log">Serve this page from localhost: python3 -m http.server -b 127.0.0.1 8000</pre>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+let stream, frames = 0, last = performance.now();
+const log = (o) => { $('log').textContent = typeof o === 'string' ? o : JSON.stringify(o, null, 2); };
+
+async function refresh() {
+  const cams = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'videoinput');
+  const current = $('cam').value;
+  // Labels are empty until the user grants the camera permission once.
+  $('cam').replaceChildren(...cams.map((c, i) => new Option(c.label || `camera ${i + 1}`, c.deviceId)));
+  if (cams.some((c) => c.deviceId === current)) $('cam').value = current;
+}
+function stop() { stream?.getTracks().forEach((t) => t.stop()); stream = null; $('v').srcObject = null; }
+
+$('open').onclick = async () => {
+  stop();     // most cameras accept a single streaming user
+  const [width, height] = $('size').value.split('x').map(Number);
+  const id = $('cam').value;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { ...(id && { deviceId: { exact: id } }), width, height } });
+    $('v').srcObject = stream;
+    await refresh();
+  } catch (e) { log(`${e.name}: ${e.message}`); }
+};
+$('close').onclick = stop;
+navigator.mediaDevices.addEventListener('devicechange', refresh);
+
+const v = $('v');
+const onFrame = () => { frames++; v.requestVideoFrameCallback?.(onFrame); };
+v.requestVideoFrameCallback?.(onFrame);
+setInterval(() => {
+  const now = performance.now(), track = stream?.getVideoTracks()[0];
+  if (track) log({ label: track.label, fps: +(frames * 1000 / (now - last)).toFixed(1), settings: track.getSettings(), capabilities: track.getCapabilities?.() });
+  frames = 0; last = now;
+}, 1000);
+refresh();
+</script>
+</html>
